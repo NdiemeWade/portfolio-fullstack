@@ -2,7 +2,7 @@ export const revalidate = 0;
 
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { supabase } from '@/lib/supabase';
+import { getExperience } from '@/lib/experiences';
 import { experienceLabel } from '@/lib/experience-labels';
 
 const toArray = (val: unknown): string[] => {
@@ -26,21 +26,7 @@ export default async function ExperienceDetailPage({
 }) {
   const { id } = await params;
 
-  let exp = null;
-
-  try {
-    const { data, error } = await supabase
-      .from('experiences')
-      .select('*')
-      .eq('id', id)
-      .single();
-
-    if (!error && data) {
-      exp = data;
-    }
-  } catch (err) {
-    console.error('Erreur Supabase lors de la récupération du détail', err);
-  }
+  const exp = await getExperience(id);
 
   if (!exp) {
     notFound();
@@ -51,6 +37,7 @@ export default async function ExperienceDetailPage({
   const location = exp.location;
   const period = exp.period;
   const type = exp.type || 'STAGE';
+  const isInternship = ['INTERNSHIP', 'STAGE', 'ALTERNANCE'].includes(type.toUpperCase());
   
   const apercu = exp.apercu || '';
   const responsabilites = toArray(exp.responsabilites);
@@ -87,11 +74,13 @@ export default async function ExperienceDetailPage({
               {company}
             </p>
 
-            <p className="text-xs font-mono text-gray-500 flex items-center gap-2 pt-1">
-              <span>📍 {location}</span>
-              <span>•</span>
-              <span className="text-pink-600 font-bold">{period}</span>
-            </p>
+            {(location || period) && (
+              <p className="text-xs font-mono text-gray-500 flex items-center gap-2 pt-1">
+                {location && <span>📍 {location}</span>}
+                {location && period && <span>•</span>}
+                {period && <span className="text-pink-600 font-bold">{period}</span>}
+              </p>
+            )}
           </div>
         </div>
       </div>
@@ -114,7 +103,9 @@ export default async function ExperienceDetailPage({
 
             {responsabilites.length > 0 && (
               <div className="space-y-6">
-                <h2 className="text-2xl font-serif text-gray-900 font-bold">Responsabilités</h2>
+                <h2 className="text-2xl font-serif text-gray-900 font-bold">
+                  {type.toUpperCase() === 'HACKATHON' ? 'Le projet' : 'Responsabilités'}
+                </h2>
                 <div className="w-full h-px bg-purple-200/60" />
                 <ul className="space-y-4">
                   {responsabilites.map((item: string, idx: number) => (
@@ -180,31 +171,63 @@ export default async function ExperienceDetailPage({
               </div>
             )}
 
+            {(exp.github_url || exp.project_id) && (
+              <div className="bg-white p-6 rounded-3xl border border-purple-100 shadow-sm space-y-3">
+                <h3 className="text-xs font-mono tracking-widest text-pink-600 uppercase font-bold">
+                  Projet du stage
+                </h3>
+                <p className="text-sm text-gray-700">Gestion de consignation de bagages</p>
+                {exp.github_url && (
+                  <a
+                    href={exp.github_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary w-full"
+                  >
+                    Voir le code sur GitHub ↗
+                  </a>
+                )}
+                {exp.project_id && (
+                  <Link href={`/projects/${exp.project_id}`} className="btn btn-secondary w-full">
+                    Voir la fiche du projet →
+                  </Link>
+                )}
+              </div>
+            )}
+
             <div className="bg-white p-6 rounded-3xl border border-purple-100 shadow-sm space-y-6">
               <h3 className="text-xs font-mono tracking-widest text-pink-600 uppercase font-bold">
                 Détails
               </h3>
               
               <div className="space-y-5 text-sm font-mono">
-                <div>
-                  <span className="text-gray-400 block text-xs mb-1">Entreprise</span>
-                  <span className="text-gray-900 font-bold text-base font-serif">{company}</span>
-                </div>
+                {company && (
+                  <div>
+                    <span className="text-gray-400 block text-xs mb-1">
+                      {isInternship ? 'Entreprise' : 'Organisation'}
+                    </span>
+                    <span className="text-gray-900 font-bold text-base font-serif">{company}</span>
+                  </div>
+                )}
 
                 <div className="border-t border-purple-50 pt-4">
                   <span className="text-gray-400 block text-xs mb-1">Type</span>
                   <span className="text-pink-600 font-medium">{experienceLabel(type)}</span>
                 </div>
 
-                <div className="border-t border-purple-50 pt-4">
-                  <span className="text-gray-400 block text-xs mb-1">Emplacement</span>
-                  <span className="text-gray-900 font-medium">{location}</span>
-                </div>
+                {location && (
+                  <div className="border-t border-purple-50 pt-4">
+                    <span className="text-gray-400 block text-xs mb-1">Emplacement</span>
+                    <span className="text-gray-900 font-medium">{location}</span>
+                  </div>
+                )}
 
-                <div className="border-t border-purple-50 pt-4">
-                  <span className="text-gray-400 block text-xs mb-1">Durée</span>
-                  <span className="text-gray-900 font-medium">{period}</span>
-                </div>
+                {period && (
+                  <div className="border-t border-purple-50 pt-4">
+                    <span className="text-gray-400 block text-xs mb-1">Durée</span>
+                    <span className="text-gray-900 font-medium">{period}</span>
+                  </div>
+                )}
               </div>
             </div>
 

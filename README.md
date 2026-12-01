@@ -17,9 +17,9 @@ Next.js (App Router), React, TypeScript, Tailwind CSS 4, Supabase, Resend. Dépl
 ## Architecture
 
 ```text
-content/                brouillon des projets et des compétences
+content/                brouillon des projets, compétences et expériences
 scripts/                génération des scripts SQL et de la courbe PPO
-supabase/               mise à jour des tables « projects » et « skills »
+supabase/               mise à jour des tables Supabase
 src/app/                pages et API de contact
 src/components/         composants d'interface
 src/lib/                accès aux données et réglages du site (coordonnées, disponibilité)
@@ -50,12 +50,12 @@ npm run build
 npm start
 ```
 
-## Mettre à jour les projets et les compétences
+## Mettre à jour le contenu
 
-1. Modifiez `content/projects.json` ou `content/skills.json` (ajouts de compétences).
+1. Modifiez `content/projects.json` ou `content/skills.json` (ajouts de compétences) ou `content/experiences.json`.
 2. Prévisualisez ce contenu sans toucher à la base : ajoutez `CONTENT_SOURCE=local` dans `.env.local`, puis lancez `npm run dev`.
 3. Générez les scripts : `node scripts/generate-projects-sql.mjs`.
-4. Après relecture, exécutez `supabase/projects.sql` et `supabase/skills.sql` dans l'éditeur SQL de Supabase. Les changements sont visibles en ligne immédiatement.
+4. Après relecture, exécutez le script voulu du dossier `supabase/` dans l'éditeur SQL de Supabase. Les changements sont visibles en ligne immédiatement.
 
 Sans `CONTENT_SOURCE=local`, le site lit tout dans Supabase.
 

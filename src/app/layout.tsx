@@ -6,7 +6,7 @@ import './globals.css'
 export const metadata: Metadata = {
   title: 'Ndiémé Wade | Étudiante en informatique, IA & Data',
   description:
-    'Portfolio de Ndiémé Wade, étudiante en 2e année à Epitech Nancy : projets d’IA, de data et de développement. Recherche un stage de 4 mois à partir d’avril 2027, avec alternance possible en septembre 2027.',
+    'Portfolio de Ndiémé Wade, étudiante en 2e année à Epitech Nancy : projets d’IA, de data et de développement. Recherche un stage de 4 mois à partir d’avril 2027, avec alternance possible en septembre 2027. Mobilité dans toute la France.',
 }
 
 export default function RootLayout({

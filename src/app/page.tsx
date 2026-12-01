@@ -7,23 +7,23 @@ import Skills from '@/components/Skills'
 import Contact from '@/components/Contact'
 import { getProjects } from '@/lib/projects'
 import { getSkills } from '@/lib/skills'
-import { supabase } from '@/lib/supabase'
+import { getExperiences } from '@/lib/experiences'
 import { toArray } from '@/lib/to-array'
 
 export const revalidate = 0
 
 export default async function Home() {
-  const [projects, skills, { data: experiences }] = await Promise.all([
+  const [projects, skills, experiences] = await Promise.all([
     getProjects(),
     getSkills(),
-    supabase.from('experiences').select('*').order('display_order', { ascending: true }),
+    getExperiences(),
   ])
 
   const featured = projects.filter((p) => p.featured)
   const highlighted = (featured.length > 0 ? featured : projects).slice(0, 4)
 
   // Seuls les stages et alternances comptent comme expérience en entreprise.
-  const internships = (experiences ?? []).filter((e) =>
+  const internships = experiences.filter((e) =>
     ['INTERNSHIP', 'STAGE', 'ALTERNANCE'].includes(String(e.type).toUpperCase()),
   )
   const latest = internships[0]

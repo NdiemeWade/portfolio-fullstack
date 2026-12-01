@@ -1,7 +1,7 @@
 export const revalidate = 0;
 
 import Link from 'next/link';
-import { supabase } from '@/lib/supabase';
+import { getExperiences } from '@/lib/experiences';
 import { experienceLabel } from '@/lib/experience-labels';
 
 export const metadata = {
@@ -23,20 +23,7 @@ const toArray = (val: unknown): string[] => {
 };
 
 export default async function ExperiencesPage() {
-  let experiencesList: Record<string, string>[] = [];
-
-  try {
-    const { data, error } = await supabase
-      .from('experiences')
-      .select('*')
-      .order('display_order', { ascending: true });
-
-    if (!error && data) {
-      experiencesList = data;
-    }
-  } catch (err) {
-    console.error('Erreur lors de la récupération des expériences depuis Supabase', err);
-  }
+  const experiencesList = await getExperiences();
 
   return (
     <main className="bg-[#FAF8FC] min-h-screen pt-28 pb-16 px-4 sm:px-8 text-gray-800">
@@ -68,7 +55,7 @@ export default async function ExperiencesPage() {
               Aucune expérience enregistrée pour le moment.
             </div>
           ) : (
-            experiencesList.map((item: Record<string, string>, index: number) => {
+            experiencesList.map((item, index) => {
               const title = item.title;
               const company = item.company;
               const location = item.location;
@@ -101,7 +88,7 @@ export default async function ExperiencesPage() {
                         <span className="font-semibold text-gray-700">{company}</span>
                         {location && (
                           <>
-                            <span>·</span>
+                            {company && <span>·</span>}
                             <span>📍 {location}</span>
                           </>
                         )}
@@ -127,7 +114,17 @@ export default async function ExperiencesPage() {
                       </div>
                     )}
 
-                    <div className="pt-3 border-t border-purple-100 flex justify-end">
+                    <div className="pt-3 border-t border-purple-100 flex flex-wrap justify-end gap-2">
+                      {item.github_url && (
+                        <a
+                          href={item.github_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-gray-800 bg-white hover:text-pink-600 px-3.5 py-2 rounded-xl border border-purple-200 hover:border-pink-400 transition-all"
+                        >
+                          Projet sur GitHub ↗
+                        </a>
+                      )}
                       <Link
                         href={`/experiences/${item.id}`}
                         className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-pink-600 hover:text-pink-700 bg-pink-50 hover:bg-pink-100 px-3.5 py-2 rounded-xl border border-pink-200 transition-all"

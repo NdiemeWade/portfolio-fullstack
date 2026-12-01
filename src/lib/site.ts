@@ -5,5 +5,5 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/in/ndi%C3%A9m%C3%A9-wade-a8533b3a8',
   cv: '/cv.pdf',
   location: 'Nancy, France',
-  availability: 'Recherche un stage de 4 mois en IA / Data dès avril 2027, avec alternance possible en septembre 2027',
+  availability: 'Recherche un stage de 4 mois en IA / Data dès avril 2027, avec alternance possible en septembre 2027, mobile dans toute la France',
 } as const
