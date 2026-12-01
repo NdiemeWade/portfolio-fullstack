@@ -104,7 +104,11 @@ export default async function ExperienceDetailPage({
             {responsabilites.length > 0 && (
               <div className="space-y-6">
                 <h2 className="text-2xl font-serif text-gray-900 font-bold">
-                  {type.toUpperCase() === 'HACKATHON' ? 'Le projet' : 'Responsabilités'}
+                  {isInternship
+                    ? 'Responsabilités'
+                    : type.toUpperCase() === 'HACKATHON'
+                      ? 'Le projet'
+                      : 'En pratique'}
                 </h2>
                 <div className="w-full h-px bg-purple-200/60" />
                 <ul className="space-y-4">
