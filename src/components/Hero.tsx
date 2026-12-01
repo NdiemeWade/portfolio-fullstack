@@ -1,74 +1,64 @@
-'use client'
-
 import Link from 'next/link'
 import Image from 'next/image'
+import { SITE } from '@/lib/site'
 
 export default function Hero() {
   return (
-    <section id="home" className="relative w-full max-w-6xl mx-auto pt-36 pb-20 px-4 sm:px-8">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
-        {/* Colonne Gauche */}
-        <div className="lg:col-span-7 space-y-6">
-          
-          {/* Badge bien visible */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-pink-50 border-2 border-pink-300 text-pink-900 shadow-sm">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-500 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-pink-600"></span>
-            </span>
-            <span className="text-xs font-mono font-bold">
-              À la recherche d'opportunités en Data & IA
-            </span>
-          </div>
+    <div className="container-page grid grid-cols-1 items-center gap-12 py-14 sm:py-20 lg:grid-cols-12">
+      <div className="fade-up space-y-6 lg:col-span-7">
+        <p className="inline-flex items-start gap-2.5 rounded-2xl border border-line bg-white px-4 py-2.5 text-sm font-semibold text-rose shadow-sm">
+          <span aria-hidden="true" className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-rose-bright" />
+          {SITE.availability}
+        </p>
 
-          <h1 className="text-4xl sm:text-6xl font-serif font-extrabold text-[#231118] leading-tight">
-            Développeuse Full-Stack <br />
-            <span className="bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
-              & Passionnée d'IA.
-            </span>
-          </h1>
+        <h1 className="font-serif text-4xl font-bold leading-tight sm:text-6xl">
+          Étudiante en informatique,{' '}
+          <span className="bg-linear-to-r from-rose to-violet-brand bg-clip-text text-transparent">
+            cap sur l’IA et la Data.
+          </span>
+        </h1>
 
-          <p className="text-sm sm:text-base font-mono text-[#5C424E] leading-relaxed max-w-xl">
-            Étudiante en Bachelor Informatique à Epitech Nancy. Je façonne des expériences web robustes et explore le potentiel de l'IA pour créer des outils utiles. Plonge dans mon parcours pour découvrir mes réalisations, mes compétences et ma vision du code.
-          </p>
+        <p className="max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+          Je suis Ndiémé Wade, en 2e année de Bachelor à Epitech Nancy. Je construis des projets de
+          Machine Learning, d’IA générative et de développement web, et mon objectif est de devenir
+          ingénieure en intelligence artificielle et data. Si mon stage peut se poursuivre en
+          alternance, je suis partante.
+        </p>
 
-          <div className="flex flex-wrap gap-4 pt-2">
-            <Link
-              href="/projects"
-              className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white font-mono text-xs font-bold shadow-md hover:shadow-pink-500/20 transition-all"
-            >
-              Voir mes projets →
-            </Link>
-            <Link
-              href="#contact"
-              className="px-6 py-3.5 rounded-xl bg-white border-2 border-pink-200 text-[#231118] font-mono text-xs font-bold hover:border-pink-400 hover:bg-pink-50/50 transition-all shadow-xs"
-            >
-              Me contacter
-            </Link>
-          </div>
+        <div className="flex flex-wrap gap-3 pt-2">
+          <Link href="/projects" className="btn btn-primary">
+            Voir mes projets →
+          </Link>
+          <a href={SITE.cv} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+            Mon CV
+          </a>
+          <a href={SITE.github} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+            GitHub
+          </a>
+          <Link href="/#contact" className="btn btn-secondary">
+            Me contacter
+          </Link>
         </div>
+      </div>
 
-        {/* Colonne Droite : Photo réelle */}
-        <div className="lg:col-span-5 flex justify-center lg:justify-end">
-          <div className="relative w-64 h-80 sm:w-72 sm:h-96 rounded-3xl p-2 bg-gradient-to-b from-pink-300 via-purple-300 to-pink-100 shadow-xl">
-            <div className="relative w-full h-full rounded-2xl overflow-hidden bg-white">
-              <Image
-                src="/profil.jpeg"
-                alt="Ndiémé Wade"
-                fill
-                className="object-cover"
-                priority
-              />
-              <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-white/90 backdrop-blur-md border border-pink-200 text-center shadow-md">
-                <p className="text-xs font-serif font-bold text-[#231118]">Ndiémé Wade</p>
-                <p className="text-[10px] font-mono font-medium text-pink-700">Epitech Nancy • France</p>
-              </div>
+      <div className="fade-up flex justify-center lg:col-span-5 lg:justify-end">
+        <div className="relative h-80 w-64 rounded-3xl bg-linear-to-b from-pink-300 via-purple-300 to-pink-100 p-2 shadow-xl sm:h-96 sm:w-72">
+          <div className="relative h-full w-full overflow-hidden rounded-2xl bg-white">
+            <Image
+              src="/profil.jpeg"
+              alt="Portrait de Ndiémé Wade"
+              fill
+              sizes="288px"
+              className="object-cover"
+              priority
+            />
+            <div className="absolute inset-x-3 bottom-3 rounded-xl border border-line bg-white/90 p-3 text-center shadow-md backdrop-blur-md">
+              <p className="font-serif text-sm font-bold">{SITE.name}</p>
+              <p className="font-mono text-[11px] text-rose">Epitech Nancy • France</p>
             </div>
           </div>
         </div>
-
       </div>
-    </section>
+    </div>
   )
 }

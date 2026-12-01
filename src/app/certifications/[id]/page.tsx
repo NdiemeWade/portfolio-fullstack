@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 
-const toArray = (val: any): string[] => {
+const toArray = (val: unknown): string[] => {
   if (!val) return [];
   if (Array.isArray(val)) return val;
   if (typeof val === 'string') {
@@ -80,12 +80,12 @@ export default async function CertificationDetailPage({
           {/* INFORMATIONS CLÉS (GRILLE) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
             <div className="p-4 bg-[#FAF7F8] rounded-2xl border border-[#F472B6]/20 space-y-1">
-              <span className="text-[#8C5873] block text-[10px] uppercase tracking-wider">Date d'obtention</span>
+              <span className="text-[#8C5873] block text-[10px] uppercase tracking-wider">Date d’obtention</span>
               <span className="font-bold text-[#2C1820] text-sm">{cert.issue_date || 'Non spécifiée'}</span>
             </div>
 
             <div className="p-4 bg-[#FAF7F8] rounded-2xl border border-[#F472B6]/20 space-y-1">
-              <span className="text-[#8C5873] block text-[10px] uppercase tracking-wider">Date d'expiration</span>
+              <span className="text-[#8C5873] block text-[10px] uppercase tracking-wider">Date d’expiration</span>
               <span className="font-bold text-[#2C1820] text-sm">{cert.expiration_date || 'Sans expiration'}</span>
             </div>
 

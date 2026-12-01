@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import SectionHeader from '@/components/SectionHeader'
 
 interface Skill {
   id: string | number
@@ -6,59 +6,60 @@ interface Skill {
   Nom?: string
   category?: string
   Categorie?: string
-  level?: string | number
-  Niveau?: string | number
-  icon?: string
+  display_order?: number
+}
+
+// Les domaines liés à l'objectif IA / Data passent en premier.
+const CATEGORY_ORDER = ['DATA & AI', 'PROGRAMMING', 'DATABASE', 'BACKEND', 'FRONTEND', 'TOOLS']
+const CATEGORY_LABELS: Record<string, string> = {
+  'DATA & AI': 'Data & IA',
+  PROGRAMMING: 'Langages',
+  DATABASE: 'Bases de données',
+  BACKEND: 'Back-end',
+  FRONTEND: 'Front-end',
+  TOOLS: 'Outils',
+}
+
+const rank = (category: string) => {
+  const index = CATEGORY_ORDER.indexOf(category)
+  return index === -1 ? CATEGORY_ORDER.length : index
 }
 
 export default function Skills({ skills }: { skills: Skill[] }) {
+  const groups = new Map<string, string[]>()
+
+  for (const skill of skills) {
+    const category = skill.category || skill.Categorie || 'Autres'
+    const name = skill.name || skill.Nom
+    if (!name) continue
+    groups.set(category, [...(groups.get(category) ?? []), name])
+  }
+
+  const ordered = [...groups].sort(([a], [b]) => rank(a) - rank(b))
+
   return (
-    <section id="skills" className="w-full max-w-6xl mx-auto px-4 sm:px-8 space-y-8 scroll-mt-24">
-      {/* HEADER EN-TÊTE */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-[#EC4899]/30 pb-6">
-        <div className="space-y-1">
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#BE185D] block">
-            COMPÉTENCES
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-serif font-extrabold text-[#2C1820]">
-            Mon Stack<span className="text-[#EC4899]">.</span>
-          </h2>
-        </div>
+    <div className="container-page space-y-8">
+      <SectionHeader
+        eyebrow="Compétences"
+        title="Compétences techniques"
+        href="/skills"
+        linkLabel="Niveaux détaillés"
+      />
 
-        {/* BOUTON VERS LA PAGE DÉDIÉE */}
-        <Link
-          href="/skills"
-          className="inline-flex items-center justify-center px-6 py-3 text-xs font-mono font-bold text-white bg-gradient-to-r from-[#EC4899] to-[#8B5CF6] hover:from-[#DB2777] hover:to-[#7C3AED] rounded-xl shadow-md transition-all hover:scale-105 active:scale-95"
-        >
-          Toutes les compétences →
-        </Link>
-      </div>
-
-      {/* GRILLE DES COMPÉTENCES */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-        {skills.map((skill) => {
-          const name = skill.name || skill.Nom || 'Compétence'
-          const category = skill.category || skill.Categorie
-
-          return (
-            <div
-              key={skill.id}
-              className="bg-[#FAF4F7] p-5 rounded-2xl border border-[#F472B6]/30 hover:border-[#EC4899] hover:bg-white transition-all shadow-sm flex flex-col justify-between space-y-2 group"
-            >
-              <div className="space-y-1">
-                {category && (
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#BE185D]">
-                    {category}
-                  </span>
-                )}
-                <h3 className="text-base font-bold text-[#2C1820] group-hover:text-[#EC4899] transition-colors">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {ordered.map(([category, names]) => (
+          <div key={category} className="card space-y-4 p-6">
+            <h3 className="eyebrow">{CATEGORY_LABELS[category] ?? category}</h3>
+            <ul className="flex flex-wrap gap-2">
+              {names.map((name) => (
+                <li key={name} className="tag">
                   {name}
-                </h3>
-              </div>
-            </div>
-          )
-        })}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-    </section>
+    </div>
   )
 }

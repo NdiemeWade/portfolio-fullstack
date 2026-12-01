@@ -63,7 +63,7 @@ export default function ProjectDetailModal({ project, onClose }: ProjectDetailMo
 
           {project.learnings && (
             <div>
-              <h4 className="font-serif font-bold text-lg text-[#2C1820] mb-2">🚀 Ce que j'ai appris</h4>
+              <h4 className="font-serif font-bold text-lg text-[#2C1820] mb-2">🚀 Ce que j’ai appris</h4>
               <p>{project.learnings}</p>
             </div>
           )}

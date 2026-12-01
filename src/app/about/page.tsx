@@ -1,11 +1,11 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import Footer from '@/components/Footer'
 import { supabase } from '@/lib/supabase'
+import { SITE } from '@/lib/site'
 
 export const revalidate = 0
 
-const toArray = (val: any): string[] => {
+const toArray = (val: unknown): string[] => {
   if (!val) return []
   if (Array.isArray(val)) return val
   if (typeof val === 'string') {
@@ -41,8 +41,8 @@ export default async function AboutPage() {
     : ['Intelligence Artificielle', 'Ingénierie des Données', 'Architecture Logicielle', 'Open Source', 'Entrepreneuriat Technologique', 'Développement Full-Stack', 'Cloud Computing']
 
   const location = profile?.localisation || 'Nancy, France'
-  const email = profile?.email || 'ndieme.wade@epitech.eu' // Mise à jour selon les préférences de contact
-  const status = profile?.status || 'Ouverte aux opportunités'
+  const email = profile?.email || SITE.email
+  const status = profile?.status || 'Stage de 4 mois dès avril 2027, alternance possible en septembre'
 
   const howIWorkCards = [
     {
@@ -115,6 +115,22 @@ export default async function AboutPage() {
               >
                 Voir mes projets
               </Link>
+              <a
+                href={SITE.cv}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary"
+              >
+                Mon CV
+              </a>
+              <a
+                href={SITE.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary"
+              >
+                GitHub
+              </a>
               <Link
                 href="/#contact"
                 className="px-6 py-3 text-xs font-mono font-bold text-[#BE185D] bg-white border border-[#F472B6]/40 hover:border-[#EC4899] rounded-xl shadow-sm transition-all hover:scale-105 active:scale-95"
@@ -131,7 +147,7 @@ export default async function AboutPage() {
             <div className="relative w-full aspect-[4/4] sm:aspect-[4/3] lg:aspect-[4/4] rounded-3xl overflow-hidden shadow-sm border border-[#F472B6]/30 bg-[#FCE7F3]">
               <Image
                 src={photoUrl}
-                alt="Profile picture"
+                alt="Portrait de Ndiémé Wade"
                 fill
                 className="object-cover object-center"
                 priority
@@ -149,7 +165,7 @@ export default async function AboutPage() {
                 <span className="font-sans font-bold text-[#2C1820] text-sm">{email}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[#8C5873]">Status</span>
+                <span className="text-[#8C5873]">Disponibilité</span>
                 <span className="font-sans font-bold text-emerald-600 text-sm">{status}</span>
               </div>
             </div>
@@ -157,7 +173,7 @@ export default async function AboutPage() {
             {/* CARTE PROFESSIONAL INTERESTS */}
             <div className="bg-white rounded-3xl p-6 border border-[#F472B6]/30 shadow-sm space-y-4">
               <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#BE185D] block">
-                Centres d'intérêt professionnels
+                Centres d’intérêt professionnels
               </span>
               <ul className="space-y-3">
                 {interestsList.map((interest, i) => (
@@ -202,7 +218,6 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <Footer />
     </main>
   )
 }

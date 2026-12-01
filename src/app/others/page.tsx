@@ -15,7 +15,7 @@ export default async function OthersPage() {
 
   // Regroupement automatique des données par catégorie
   const categories = items
-    ? items.reduce((acc: Record<string, any[]>, item: any) => {
+    ? items.reduce<Record<string, Record<string, string>[]>>((acc, item) => {
         const cat = item.category || 'Divers';
         if (!acc[cat]) acc[cat] = [];
         acc[cat].push(item);
@@ -33,7 +33,7 @@ export default async function OthersPage() {
             href="/"
             className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#BE185D] border border-[#F472B6]/30 rounded-xl px-4 py-2 bg-white hover:bg-[#FCE7F3]/40 transition-colors shadow-2xs"
           >
-            ← Retour à l'accueil
+            ← Retour à l’accueil
           </Link>
         </div>
 
@@ -46,7 +46,7 @@ export default async function OthersPage() {
             Autres Informations<span className="text-[#EC4899]">.</span>
           </h1>
           <p className="text-sm font-light text-[#5C404E] max-w-xl mx-auto">
-            Langues pratiquées, permis de conduire, centres d'intérêt, passions et engagements personnels.
+            Langues pratiquées, permis de conduire, centres d’intérêt, passions et engagements personnels.
           </p>
         </div>
 
@@ -63,7 +63,7 @@ export default async function OthersPage() {
               Informations en cours de mise à jour
             </h3>
             <p className="text-xs font-light text-[#5C404E] leading-relaxed">
-              Les détails concernant mes compétences linguistiques, centres d'intérêt et permis seront ajoutés prochainement.
+              Les détails concernant mes compétences linguistiques, centres d’intérêt et permis seront ajoutés prochainement.
             </p>
             <span className="inline-block text-[11px] font-mono font-semibold text-[#8C5873] bg-[#FAF7F8] px-3 py-1.5 rounded-xl border border-[#F472B6]/20">
               ⏳ Contenu à venir
@@ -79,7 +79,7 @@ export default async function OthersPage() {
                 </h2>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                  {groupItems.map((item: any, idx: number) => (
+                  {groupItems.map((item: Record<string, string>, idx: number) => (
                     <div
                       key={item.id || idx}
                       className="p-4 rounded-2xl bg-[#FAF7F8] border border-[#F472B6]/20 space-y-2 hover:border-[#F472B6]/40 transition-all"

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 
-const toArray = (val: any): string[] => {
+const toArray = (val: unknown): string[] => {
   if (!val) return [];
   if (Array.isArray(val)) return val;
   if (typeof val === 'string') {
@@ -19,7 +19,7 @@ const toArray = (val: any): string[] => {
 };
 
 export default function ExperienceTimeline() {
-  const [experiences, setExperiences] = useState<any[]>([]);
+  const [experiences, setExperiences] = useState<Record<string, string>[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -109,7 +109,7 @@ export default function ExperienceTimeline() {
                   href={`/experiences/${exp.id}`}
                   className="inline-flex items-center gap-2 text-xs font-mono font-bold text-pink-300 border border-pink-500/30 rounded-xl px-4 py-2 bg-pink-500/10 hover:bg-pink-500/20 transition-colors"
                 >
-                  Voir l'expérience →
+                  Voir l’expérience →
                 </Link>
               </div>
 

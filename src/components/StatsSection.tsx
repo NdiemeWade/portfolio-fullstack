@@ -1,38 +1,29 @@
-import { supabase } from '@/lib/supabase'
+interface StatsSectionProps {
+  projectsCount: number
+  internshipsCount: number
+}
 
-export default async function StatsSection() {
-  const { count: projectsCount } = await supabase
-    .from('projects')
-    .select('*', { count: 'exact', head: true })
-
-  const { count: experiencesCount } = await supabase
-    .from('experiences')
-    .select('*', { count: 'exact', head: true })
-
+export default function StatsSection({ projectsCount, internshipsCount }: StatsSectionProps) {
   const stats = [
-    { value: '2+', label: "Années d'études" },
-    { value: `${projectsCount || 0}`, label: 'Projets réalisés' },
-    { value: `${experiencesCount || 0}`, label: 'Expériences pro' },
-    { value: 'IA & Data', label: 'Spécialisation' },
+    { value: '2e', label: 'année à Epitech Nancy' },
+    { value: `${projectsCount}`, label: 'projets présentés' },
+    {
+      value: `${internshipsCount}`,
+      label: internshipsCount > 1 ? 'stages en entreprise' : 'stage en entreprise',
+    },
+    { value: 'IA & Data', label: 'objectif professionnel' },
   ]
 
   return (
-    <section className="w-full bg-[#FAF4F7] py-10 border-b border-[#F472B6]/20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-8 grid grid-cols-2 md:grid-cols-4 gap-4">
-        {stats.map((stat, i) => (
-          <div
-            key={i}
-            className="bg-white/90 backdrop-blur-sm rounded-2xl p-6 text-center border border-[#F472B6]/30 shadow-sm hover:border-[#EC4899] transition-all"
-          >
-            <p className="text-3xl sm:text-4xl font-serif font-extrabold text-[#2C1820]">
-              {stat.value}
-            </p>
-            <p className="text-xs font-mono font-medium text-[#BE185D] mt-1">
-              {stat.label}
-            </p>
+    <section aria-label="Repères" className="border-y border-line bg-white">
+      <dl className="container-page grid grid-cols-2 gap-6 py-8 md:grid-cols-4">
+        {stats.map((stat) => (
+          <div key={stat.label} className="flex flex-col-reverse text-center">
+            <dt className="mt-1 font-mono text-xs text-rose">{stat.label}</dt>
+            <dd className="font-serif text-3xl font-bold">{stat.value}</dd>
           </div>
         ))}
-      </div>
+      </dl>
     </section>
   )
 }

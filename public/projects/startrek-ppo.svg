@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fichier généré par scripts/generate-ppo-chart.mjs : ne pas modifier à la main. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" font-family="system-ui, sans-serif" font-size="15" fill="#6b5560">
+  <rect width="720" height="440" fill="#ffffff"/>
+  <text x="16" y="26" font-size="18" font-weight="700" fill="#2c1820">PPO : score moyen pendant l’entraînement</text>
+  <line x1="64" x2="690" y1="376" y2="376" stroke="#eee3e7"/><text x="54" y="381" text-anchor="end">-100</text>
+  <line x1="64" x2="690" y1="276" y2="276" stroke="#c9b5bd"/><text x="54" y="281" text-anchor="end">0</text>
+  <line x1="64" x2="690" y1="176" y2="176" stroke="#eee3e7"/><text x="54" y="181" text-anchor="end">100</text>
+  <line x1="64" x2="690" y1="76" y2="76" stroke="#eee3e7"/><text x="54" y="81" text-anchor="end">200</text>
+  <line x1="64" x2="690" y1="76" y2="76" stroke="#6b5560" stroke-dasharray="6 5"/>
+  <text x="690" y="68" text-anchor="end">Seuil de réussite : 200</text>
+  <text x="64" y="400" text-anchor="middle">10</text>
+  <text x="220.5" y="400" text-anchor="middle">50</text>
+  <text x="377" y="400" text-anchor="middle">90</text>
+  <text x="533.5" y="400" text-anchor="middle">130</text>
+  <text x="690" y="400" text-anchor="middle">170</text>
+  <text x="377" y="426" text-anchor="middle">Épisodes (moyenne des 10 derniers)</text>
+  <polyline points="64,366.5 103.1,327 142.3,286.2 181.4,234.7 220.5,205.9 259.6,247.2 298.8,244.2 337.9,214.2 377,269.5 416.1,265 455.3,292 494.4,232.6 533.5,212.3 572.6,206.9 611.8,269.5 650.9,282 690,297.8" fill="none" stroke="#be185d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="690" cy="297.8" r="5" fill="#be185d" stroke="#ffffff" stroke-width="2"/>
+  <text x="690" y="323.8" text-anchor="end" font-weight="700" fill="#2c1820">-21,8</text>
+</svg>

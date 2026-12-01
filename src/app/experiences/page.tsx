@@ -2,12 +2,13 @@ export const revalidate = 0;
 
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
+import { experienceLabel } from '@/lib/experience-labels';
 
 export const metadata = {
   title: 'Expériences | Ndiémé Wade',
 };
 
-const toArray = (val: any): string[] => {
+const toArray = (val: unknown): string[] => {
   if (!val) return [];
   if (Array.isArray(val)) return val;
   if (typeof val === 'string') {
@@ -22,7 +23,7 @@ const toArray = (val: any): string[] => {
 };
 
 export default async function ExperiencesPage() {
-  let experiencesList: any[] = [];
+  let experiencesList: Record<string, string>[] = [];
 
   try {
     const { data, error } = await supabase
@@ -45,19 +46,19 @@ export default async function ExperiencesPage() {
             href="/"
             className="inline-flex items-center gap-2 text-xs font-mono font-bold text-pink-600 border border-purple-200 rounded-xl px-4 py-2 bg-white hover:bg-pink-50 transition-colors shadow-sm"
           >
-            ← Retour à l'accueil
+            ← Retour à l’accueil
           </Link>
         </div>
 
         <div className="text-center space-y-3">
           <span className="uppercase text-[10px] tracking-widest font-mono font-bold px-3 py-1 rounded-full bg-pink-100 text-pink-700 border border-pink-200">
-            Parcours Professionnel
+            Mon parcours
           </span>
           <h1 className="text-4xl sm:text-5xl font-serif font-bold text-gray-900">
-            Expériences<span className="text-pink-500">.</span>
+            Expériences & engagements<span className="text-pink-500">.</span>
           </h1>
           <p className="text-sm font-light text-gray-600 max-w-xl mx-auto">
-            Mon parcours professionnel, stages et projets en développement logiciel et ingénierie.
+            Mon stage en entreprise, puis mes engagements et expériences hors entreprise.
           </p>
         </div>
 
@@ -67,7 +68,7 @@ export default async function ExperiencesPage() {
               Aucune expérience enregistrée pour le moment.
             </div>
           ) : (
-            experiencesList.map((item: any, index: number) => {
+            experiencesList.map((item: Record<string, string>, index: number) => {
               const title = item.title;
               const company = item.company;
               const location = item.location;
@@ -92,7 +93,7 @@ export default async function ExperiencesPage() {
                         </h2>
                         {type && (
                           <span className="uppercase text-[9px] tracking-wider font-mono font-bold px-2.5 py-0.5 rounded-md bg-pink-50 text-pink-600 border border-pink-200">
-                            {type}
+                            {experienceLabel(type)}
                           </span>
                         )}
                       </div>

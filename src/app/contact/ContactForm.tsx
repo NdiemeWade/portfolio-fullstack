@@ -1,82 +1,122 @@
-'use client';
+'use client'
 
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react'
+import { SITE } from '@/lib/site'
+
+const fieldClass =
+  'w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink focus:border-rose-bright'
+const labelClass = 'mb-1 block text-sm font-semibold'
 
 export default function ContactForm() {
-  const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState<{ type: 'success' | 'error'; msg: string } | null>(null);
+  const [loading, setLoading] = useState(false)
+  const [status, setStatus] = useState<{ type: 'success' | 'error'; msg: string } | null>(null)
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setLoading(true);
-    setStatus(null);
-
-    const formData = new FormData(e.currentTarget);
-    const body = {
-      name: formData.get('name'),
-      email: formData.get('email'),
-      subject: formData.get('subject'),
-      message: formData.get('message'),
-    };
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const form = e.currentTarget
+    setLoading(true)
+    setStatus(null)
 
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      });
-
-      const data = await res.json();
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      })
+      const data = await res.json()
 
       if (res.ok && data.success) {
-        setStatus({ type: 'success', msg: 'Message envoyé avec succès !' });
-        (e.target as HTMLFormElement).reset();
+        setStatus({ type: 'success', msg: 'Message envoyé. Merci !' })
+        form.reset()
       } else {
-        setStatus({ type: 'error', msg: data.error || "Erreur lors de l'envoi du message." });
+        setStatus({ type: 'error', msg: data.error || 'Le message n’a pas pu être envoyé.' })
       }
     } catch {
-      setStatus({ type: 'error', msg: "Erreur réseau ou serveur." });
+      setStatus({
+        type: 'error',
+        msg: `Erreur réseau. Vous pouvez m’écrire à ${SITE.email}.`,
+      })
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div>
-          <label className="block text-xs font-semibold text-gray-700 mb-1">Nom complet</label>
-          <input required name="name" type="text" placeholder="Ton nom" className="w-full p-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-blue-600" />
+          <label htmlFor="name" className={labelClass}>
+            Nom complet
+          </label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            required
+            maxLength={100}
+            autoComplete="name"
+            className={fieldClass}
+          />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-gray-700 mb-1">Adresse email</label>
-          <input required name="email" type="email" placeholder="ton.email@exemple.com" className="w-full p-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-blue-600" />
+          <label htmlFor="email" className={labelClass}>
+            Adresse e-mail
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            maxLength={200}
+            autoComplete="email"
+            className={fieldClass}
+          />
         </div>
       </div>
 
       <div>
-        <label className="block text-xs font-semibold text-gray-700 mb-1">Sujet</label>
-        <input name="subject" type="text" placeholder="Objet de ton message..." className="w-full p-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-blue-600" />
+        <label htmlFor="subject" className={labelClass}>
+          Sujet <span className="font-normal text-muted">(facultatif)</span>
+        </label>
+        <input id="subject" name="subject" type="text" maxLength={150} className={fieldClass} />
       </div>
 
       <div>
-        <label className="block text-xs font-semibold text-gray-700 mb-1">Message</label>
-        <textarea required name="message" rows={5} placeholder="Ton message..." className="w-full p-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-blue-600" />
+        <label htmlFor="message" className={labelClass}>
+          Message
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          required
+          rows={5}
+          maxLength={5000}
+          className={fieldClass}
+        />
       </div>
 
-      {status && (
-        <p className={`text-xs font-semibold ${status.type === 'success' ? 'text-emerald-600' : 'text-red-600'}`}>
-          {status.msg}
-        </p>
-      )}
+      {/* Champ piège contre les robots : invisible pour les personnes. */}
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
 
-      <button
-        disabled={loading}
-        type="submit"
-        className="px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition disabled:opacity-50"
-      >
-        {loading ? 'Envoi en cours...' : 'Envoyer le message →'}
+      <button type="submit" disabled={loading} className="btn btn-primary w-full disabled:opacity-50">
+        {loading ? 'Envoi en cours…' : 'Envoyer le message →'}
       </button>
+
+      <p
+        role="status"
+        className={`min-h-5 text-center text-sm font-semibold ${
+          status?.type === 'success' ? 'text-emerald-700' : 'text-red-700'
+        }`}
+      >
+        {status?.msg}
+      </p>
     </form>
-  );
+  )
 }

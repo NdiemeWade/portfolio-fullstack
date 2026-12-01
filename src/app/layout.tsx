@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import Navbar from '@/components/Navbar'
+import Footer from '@/components/Footer'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Portfolio | Ndiémé Wade',
-  description: 'Développeuse Full-Stack & Passionnée d IA',
+  title: 'Ndiémé Wade | Étudiante en informatique, IA & Data',
+  description:
+    'Portfolio de Ndiémé Wade, étudiante en 2e année à Epitech Nancy : projets d’IA, de data et de développement. Recherche un stage de 4 mois à partir d’avril 2027, avec alternance possible en septembre 2027.',
 }
 
 export default function RootLayout({
@@ -13,10 +15,11 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="fr">
-      <body className="bg-[#FAF4F7] text-[#2C1820] antialiased">
+    <html lang="fr" data-scroll-behavior="smooth">
+      <body className="antialiased">
         <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   )

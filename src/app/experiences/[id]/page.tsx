@@ -3,8 +3,9 @@ export const revalidate = 0;
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
+import { experienceLabel } from '@/lib/experience-labels';
 
-const toArray = (val: any): string[] => {
+const toArray = (val: unknown): string[] => {
   if (!val) return [];
   if (Array.isArray(val)) return val;
   if (typeof val === 'string') {
@@ -74,7 +75,7 @@ export default async function ExperienceDetailPage({
           <div className="space-y-3">
             {type && (
               <span className="inline-block uppercase text-[10px] tracking-widest font-mono font-bold px-3 py-1 rounded-full bg-pink-100 text-pink-700 border border-pink-200">
-                {type}
+                {experienceLabel(type)}
               </span>
             )}
 
@@ -145,7 +146,7 @@ export default async function ExperienceDetailPage({
 
             {ceQueJaiAppris.length > 0 && (
               <div className="space-y-6">
-                <h2 className="text-2xl font-serif text-gray-900 font-bold">Ce que j'ai appris</h2>
+                <h2 className="text-2xl font-serif text-gray-900 font-bold">Ce que j’ai appris</h2>
                 <div className="w-full h-px bg-purple-200/60" />
                 <ul className="space-y-4">
                   {ceQueJaiAppris.map((item: string, idx: number) => (
@@ -192,7 +193,7 @@ export default async function ExperienceDetailPage({
 
                 <div className="border-t border-purple-50 pt-4">
                   <span className="text-gray-400 block text-xs mb-1">Type</span>
-                  <span className="text-pink-600 font-medium uppercase">{type}</span>
+                  <span className="text-pink-600 font-medium">{experienceLabel(type)}</span>
                 </div>
 
                 <div className="border-t border-purple-50 pt-4">

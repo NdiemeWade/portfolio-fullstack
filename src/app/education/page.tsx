@@ -3,7 +3,7 @@ export const revalidate = 0;
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 
-const toArray = (val: any): string[] => {
+const toArray = (val: unknown): string[] => {
   if (!val) return [];
   if (Array.isArray(val)) return val;
   if (typeof val === 'string') {
@@ -21,10 +21,10 @@ const toArray = (val: any): string[] => {
 };
 
 export default async function EducationPage() {
-  const { data: educationList, error } = await supabase
-    .from('education')
-    .select('*')
-    .order('created_at', { ascending: false });
+ const { data: educationList, error } = await supabase
+      .from('education')
+      .select('*')
+      .order('period', { ascending: false });
 
   return (
     <div className="min-h-screen bg-[#FAF7F8] text-[#2C1820] pt-28 pb-16 px-4 sm:px-8">
@@ -36,7 +36,7 @@ export default async function EducationPage() {
             href="/"
             className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#BE185D] border border-[#F472B6]/30 rounded-xl px-4 py-2 bg-white hover:bg-[#FCE7F3]/40 transition-colors shadow-2xs"
           >
-            ← Retour à l'accueil
+            ← Retour à l’accueil
           </Link>
         </div>
 
@@ -49,7 +49,7 @@ export default async function EducationPage() {
             Éducation & Formations
           </h1>
           <p className="text-sm font-light text-[#5C404E] max-w-xl mx-auto">
-            Mon cheminement d'apprentissage, du Baccalauréat scientifique aux études supérieures en informatique.
+            Mon cheminement d’apprentissage, du Baccalauréat scientifique aux études supérieures en informatique.
           </p>
         </div>
 
@@ -64,7 +64,7 @@ export default async function EducationPage() {
           </div>
         ) : (
           <div className="relative border-l-2 border-[#F472B6]/40 ml-4 sm:ml-32 space-y-12 py-4">
-            {educationList.map((item: any, index: number) => {
+            {educationList.map((item: Record<string, string>, index: number) => {
               const degree = item.degree || item.Diplôme || item.title;
               const institution = item.institution || item.École || item.company;
               const location = item.location || item.Lieu;

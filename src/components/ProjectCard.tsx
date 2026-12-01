@@ -1,65 +1,37 @@
-'use client'
-
 import Link from 'next/link'
-import Image from 'next/image'
-import { Project } from '@/types/project'
+import ProjectCover from '@/components/ProjectCover'
+import type { Project } from '@/types/project'
 
-interface ProjectCardProps {
-  project: Project
-}
+export default function ProjectCard({ project }: { project: Project }) {
+  const hidden = project.technologies.length - 5
 
-export default function ProjectCard({ project }: ProjectCardProps) {
   return (
     <Link
       href={`/projects/${project.id}`}
-      className="group block bg-white rounded-2xl overflow-hidden border border-[#F0D3CE] hover:border-[#C86D7D] transition-all hover:shadow-lg flex flex-col justify-between cursor-pointer"
+      className="card group flex flex-col overflow-hidden transition hover:-translate-y-1 hover:border-rose-bright hover:shadow-lg"
     >
-      <div>
-        {/* Image du projet */}
-        <div className="relative h-48 w-full bg-[#FAF3F0] overflow-hidden">
-          <Image
-            src={project.image || '/placeholder-project.png'}
-            alt={project.title}
-            fill
-            className="object-cover group-hover:scale-105 transition-transform duration-300"
-          />
-          <span className="absolute top-3 left-3 bg-[#2C1820]/80 backdrop-blur-sm text-white text-[10px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
-            {project.category}
-          </span>
-        </div>
+      <ProjectCover project={project} />
 
-        {/* Contenu */}
-        <div className="p-6">
-          <h3 className="text-xl font-serif font-bold text-[#2C1820] mb-2 group-hover:text-[#C86D7D] transition-colors">
-            {project.title}
-          </h3>
-          <p className="text-[#7A5C66] text-sm line-clamp-3 mb-4 leading-relaxed">
-            {project.shortDescription}
-          </p>
+      <div className="flex flex-1 flex-col gap-3 p-6">
+        <p className="eyebrow">
+          {project.category}
+          {project.team && <span className="font-normal text-muted"> — {project.team}</span>}
+        </p>
+        <h3 className="font-serif text-xl font-bold group-hover:text-rose">{project.title}</h3>
+        <p className="line-clamp-3 text-sm leading-relaxed text-muted">{project.shortDescription}</p>
 
-          {/* Badges de technologies */}
-          <div className="flex flex-wrap gap-1.5 mb-4">
-            {project.technologies?.slice(0, 4).map((tech, i) => (
-              <span
-                key={i}
-                className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#FAF3F0] text-[#7A5C66]"
-              >
-                {tech}
-              </span>
-            ))}
-            {project.technologies?.length > 4 && (
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#FAF3F0] text-[#7A5C66]">
-                +{project.technologies.length - 4}
-              </span>
-            )}
-          </div>
-        </div>
-      </div>
+        <ul className="mt-auto flex flex-wrap gap-1.5 pt-2">
+          {project.technologies.slice(0, 5).map((tech) => (
+            <li key={tech} className="tag">
+              {tech}
+            </li>
+          ))}
+          {hidden > 0 && <li className="tag">+{hidden}</li>}
+        </ul>
 
-      {/* Pied de carte */}
-      <div className="px-6 pb-6 pt-0 flex items-center justify-between text-xs font-semibold text-[#C86D7D]">
-        <span>En savoir plus</span>
-        <span className="group-hover:translate-x-1 transition-transform">→</span>
+        <span className="pt-2 text-sm font-semibold text-rose">
+          Voir la fiche <span aria-hidden="true">→</span>
+        </span>
       </div>
     </Link>
   )

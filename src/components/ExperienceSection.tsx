@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 
 export default function ExperienceSection() {
-  const [experiences, setExperiences] = useState<any[]>([]);
+  const [experiences, setExperiences] = useState<Record<string, string>[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {

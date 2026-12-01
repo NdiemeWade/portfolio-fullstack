@@ -1,45 +1,6 @@
-'use client'
+import type { Skill } from '@/lib/skills'
 
-import { useEffect, useState } from 'react'
-import { createClient } from '@supabase/supabase-js'
-
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || ''
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''
-const supabase = createClient(supabaseUrl, supabaseAnonKey)
-
-interface Skill {
-  id: string
-  name: string
-  category: string
-  level: string
-  description?: string
-  icon_url?: string
-}
-
-export default function SkillsSection() {
-  const [skills, setSkills] = useState<Skill[]>([])
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    async function fetchSkills() {
-      try {
-        const { data, error } = await supabase
-          .from('skills')
-          .select('*')
-          .order('display_order', { ascending: true })
-
-        if (error) throw error
-        if (data) setSkills(data as Skill[])
-      } catch (err) {
-        console.error('Erreur Supabase :', err)
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchSkills()
-  }, [])
-
+export default function SkillsSection({ skills }: { skills: Skill[] }) {
   // Récupération dynamique de toutes les catégories enregistrées en base
   const categories = Array.from(new Set(skills.map((s) => s.category)))
 
@@ -67,7 +28,7 @@ export default function SkillsSection() {
           Compétences<span className="text-[#C86D7D]">.</span>
         </h1>
         <p className="text-sm font-mono text-[#7A5C66] max-w-xl mb-6">
-          Un catalogue vivant des technologies que j'utilise, organisées par domaine et niveau de maîtrise.
+          Un catalogue vivant des technologies que j’utilise, organisées par domaine et niveau de maîtrise.
         </p>
 
         {/* Légende */}
@@ -84,58 +45,55 @@ export default function SkillsSection() {
         </div>
       </div>
 
-      {loading ? (
-        <p className="text-xs font-mono text-neutral-400 animate-pulse">Chargement des compétences...</p>
-      ) : (
-        <div className="space-y-12">
-          {categories.map((category) => {
-            const categorySkills = skills.filter((s) => s.category === category)
-            return (
-              <div key={category} className="space-y-4">
-                <div className="flex items-center justify-between border-b border-[#F0D3CE]/80 pb-2">
-                  <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#2C1820]">
-                    {category}
-                  </h3>
-                  <span className="text-xs font-mono text-[#7A5C66]">
-                    {categorySkills.length} compétences
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  {categorySkills.map((skill) => (
-                    <div
-                      key={skill.id}
-                      className="bg-white rounded-2xl p-4 border border-[#F0D3CE]/70 shadow-2xs hover:shadow-xs transition-shadow flex items-start gap-3.5"
-                    >
-                      <div className="w-10 h-10 rounded-xl bg-[#FAF3F0] flex items-center justify-center shrink-0 text-xs font-bold font-mono text-[#7A5C66]">
-                        {skill.icon_url ? (
-                          <img src={skill.icon_url} alt={skill.name} className="w-6 h-6 object-contain" />
-                        ) : (
-                          skill.name.slice(0, 2).toUpperCase()
-                        )}
-                      </div>
-
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between gap-1 mb-1">
-                          <h4 className="text-sm font-semibold text-[#2C1820] truncate">
-                            {skill.name}
-                          </h4>
-                          {getLevelBadge(skill.level)}
-                        </div>
-                        {skill.description && (
-                          <p className="text-xs text-[#7A5C66] font-light truncate">
-                            {skill.description}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+      <div className="space-y-12">
+        {categories.map((category) => {
+          const categorySkills = skills.filter((s) => s.category === category)
+          return (
+            <div key={category} className="space-y-4">
+              <div className="flex items-center justify-between border-b border-[#F0D3CE]/80 pb-2">
+                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#2C1820]">
+                  {category}
+                </h3>
+                <span className="text-xs font-mono text-[#7A5C66]">
+                  {categorySkills.length} compétences
+                </span>
               </div>
-            )
-          })}
-        </div>
-      )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {categorySkills.map((skill) => (
+                  <div
+                    key={skill.id}
+                    className="bg-white rounded-2xl p-4 border border-[#F0D3CE]/70 shadow-2xs hover:shadow-xs transition-shadow flex items-start gap-3.5"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-[#FAF3F0] flex items-center justify-center shrink-0 text-xs font-bold font-mono text-[#7A5C66]">
+                      {skill.icon_url ? (
+                        <img src={skill.icon_url} alt={skill.name} className="w-6 h-6 object-contain" />
+                      ) : (
+                        skill.name.slice(0, 2).toUpperCase()
+                      )}
+                    </div>
+
+                    <div className="flex-1 min-w-0">
+                      {/* Le niveau passe à la ligne quand le nom est long. */}
+                      <div className="flex flex-wrap items-center justify-between gap-1 mb-1">
+                        <h4 className="text-sm font-semibold text-[#2C1820]">
+                          {skill.name}
+                        </h4>
+                        {getLevelBadge(skill.level)}
+                      </div>
+                      {skill.description && (
+                        <p className="text-xs text-[#7A5C66] font-light truncate">
+                          {skill.description}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )
+        })}
+      </div>
     </div>
   )
 }

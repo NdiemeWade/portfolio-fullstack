@@ -7,7 +7,7 @@ export const metadata = {
   title: 'Certifications | Ndiémé Wade',
 };
 
-const toArray = (val: any): string[] => {
+const toArray = (val: unknown): string[] => {
   if (!val) return [];
   if (Array.isArray(val)) return val;
   if (typeof val === 'string') {
@@ -40,7 +40,7 @@ export default async function CertificationsPage() {
             href="/"
             className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#BE185D] border border-[#F472B6]/30 rounded-xl px-4 py-2 bg-white hover:bg-[#FCE7F3]/40 transition-colors shadow-2xs"
           >
-            ← Retour à l'accueil
+            ← Retour à l’accueil
           </Link>
         </div>
 
@@ -53,7 +53,7 @@ export default async function CertificationsPage() {
             Certifications<span className="text-[#EC4899]">.</span>
           </h1>
           <p className="text-sm font-light text-[#5C404E] max-w-xl mx-auto">
-            Mes accréditations, certifications académiques et spécialisations suivies auprès d'organismes internationaux (Google, universités, plateformes professionnelles).
+            Mes accréditations, certifications académiques et spécialisations suivies auprès d’organismes internationaux (Google, universités, plateformes professionnelles).
           </p>
         </div>
 
@@ -70,7 +70,7 @@ export default async function CertificationsPage() {
               Aucune certification pour le moment
             </h3>
             <p className="text-xs font-light text-[#5C404E] leading-relaxed">
-              Mes certifications et parcours de spécialisation sont actuellement en cours de préparation ou de validation. Elles s'afficheront ici dès leur obtention.
+              Mes certifications et parcours de spécialisation sont actuellement en cours de préparation ou de validation. Elles s’afficheront ici dès leur obtention.
             </p>
             <span className="inline-block text-[11px] font-mono font-semibold text-[#8C5873] bg-[#FAF7F8] px-3 py-1.5 rounded-xl border border-[#F472B6]/20">
               ⏳ Prochaines accréditations à venir
@@ -79,7 +79,7 @@ export default async function CertificationsPage() {
         ) : (
           /* TIMELINE DE CERTIFICATIONS (AFFICHÉE AUTOMATIQUEMENT DÈS AJOUT DANS SUPABASE) */
           <div className="relative border-l-2 border-[#F472B6]/40 ml-4 sm:ml-32 space-y-12 py-4">
-            {certificationsList.map((item: any, index: number) => {
+            {certificationsList.map((item: Record<string, string>, index: number) => {
               const title = item.title;
               const issuer = item.issuer;
               const issueDate = item.issue_date || 'Date non précisée';

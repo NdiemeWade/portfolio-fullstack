@@ -19,10 +19,10 @@ export default function About() {
         <div className="bg-gradient-to-br from-[#FCE7F3]/60 via-[#FAF4F7] to-white rounded-3xl p-8 sm:p-12 border border-[#F472B6]/30 shadow-sm">
           <div className="space-y-4 max-w-3xl text-sm sm:text-base font-sans text-[#5C404E] leading-relaxed">
             <p>
-              Étudiante en Bachelor Informatique à Epitech Nancy, je me passionne pour le développement full-stack et les architectures axées sur la data et l'intelligence artificielle.
+              Étudiante en Bachelor Informatique à Epitech Nancy, je me passionne pour le développement full-stack et les architectures axées sur la data et l’intelligence artificielle.
             </p>
             <p>
-              Mon objectif est d'associer rigueur logicielle et solutions innovantes pour concevoir des applications web complètes, performantes et intuitives.
+              Mon objectif est d’associer rigueur logicielle et solutions innovantes pour concevoir des applications web complètes, performantes et intuitives.
             </p>
           </div>
         </div>

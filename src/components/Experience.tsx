@@ -7,7 +7,7 @@ const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PU
 const supabase = createClient(supabaseUrl, supabaseKey)
 
 // Fonction utilitaire pour s'assurer qu'on manipule bien un tableau (pour les technologies stockées en JSONB)
-function toArray(value: any): string[] {
+function toArray(value: unknown): string[] {
   if (Array.isArray(value)) return value;
   if (typeof value === 'string') {
     try {

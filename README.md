@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio de Ndiémé Wade
 
-## Getting Started
+Portfolio d'une étudiante en 2e année de Bachelor Informatique à Epitech Nancy, orientée vers l'intelligence artificielle et la data.
 
-First, run the development server:
+## Fonctionnalités
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Accueil, à propos, compétences, projets et fiches détaillées, expériences, formation, certifications et contact ;
+- contenu géré dans Supabase ;
+- filtres des projets par domaine ;
+- formulaire de contact envoyé par e-mail avec Resend ;
+- affichage adapté au téléphone, à la tablette et à l'ordinateur.
+
+## Technologies
+
+Next.js (App Router), React, TypeScript, Tailwind CSS 4, Supabase, Resend. Déploiement sur Vercel.
+
+## Architecture
+
+```text
+content/                brouillon des projets et des compétences
+scripts/                génération des scripts SQL et de la courbe PPO
+supabase/               mise à jour des tables « projects » et « skills »
+src/app/                pages et API de contact
+src/components/         composants d'interface
+src/lib/                accès aux données et réglages du site (coordonnées, disponibilité)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Installation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Prérequis : Node.js 20.9 ou plus.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm ci
+```
 
-## Learn More
+Créez un fichier `.env.local`, qui ne doit jamais être versionné :
 
-To learn more about Next.js, take a look at the following resources:
+```env
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+RESEND_API_KEY=
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Utilisation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run dev      # développement, sur http://localhost:3000
+npm run lint
+npm run build
+npm start
+```
 
-## Deploy on Vercel
+## Mettre à jour les projets et les compétences
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Modifiez `content/projects.json` ou `content/skills.json` (ajouts de compétences).
+2. Prévisualisez ce contenu sans toucher à la base : ajoutez `CONTENT_SOURCE=local` dans `.env.local`, puis lancez `npm run dev`.
+3. Générez les scripts : `node scripts/generate-projects-sql.mjs`.
+4. Après relecture, exécutez `supabase/projects.sql` et `supabase/skills.sql` dans l'éditeur SQL de Supabase. Les changements sont visibles en ligne immédiatement.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Sans `CONTENT_SOURCE=local`, le site lit tout dans Supabase.
+
+## Perspectives d'amélioration
+
+- Ajouter des captures d'écran aux fiches projet ;
+- harmoniser le style des pages formation, certifications et expériences ;
+- limiter la fréquence d'envoi du formulaire de contact.
