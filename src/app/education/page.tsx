@@ -101,7 +101,7 @@ export default async function EducationPage() {
                         {location && (
                           <>
                             <span>·</span>
-                            <span>📍 {location}</span>
+                            <span>{location}</span>
                           </>
                         )}
                       </div>
@@ -137,11 +137,11 @@ export default async function EducationPage() {
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-rose bg-rose-soft/50 hover:bg-rose-soft px-3.5 py-2 rounded-xl border border-line transition-all shadow-2xs"
                           >
-                            📄 Voir le diplôme ↗
+                            Voir le diplôme ↗
                           </a>
                         ) : (
                           <span className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-muted bg-paper px-3 py-1.5 rounded-xl border border-line">
-                            ⏳ Document à venir
+                            Document à venir
                           </span>
                         )}
                       </div>

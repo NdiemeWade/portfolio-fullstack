@@ -44,7 +44,8 @@ export default async function EducationDetailPage({
   const period = edu.period || edu.Période;
   const description = edu.description || edu.Description;
   const diplomaUrl = edu.diploma_url || edu.diploma;
-  const status = edu.status || 'En cours';
+  // « degree_status » précise l'état du diplôme (obtenu ou en cours).
+  const status = edu.degree_status || edu.status || 'En cours';
 
   const courses = toArray(edu.courses || edu.skills || edu.Matières);
   const tools = toArray(edu.tools || edu.Outils);
@@ -73,7 +74,7 @@ export default async function EducationDetailPage({
               </span>
             )}
             <span className="text-xs font-mono text-muted bg-paper px-3 py-1 rounded-full border border-line">
-              🎓 Status : {status}
+              Statut : {status}
             </span>
           </div>
 
@@ -82,7 +83,7 @@ export default async function EducationDetailPage({
               {degree}
             </h1>
             <p className="text-base text-muted font-serif mt-1">
-              <span className="font-semibold">{institution}</span> {location && `· 📍 ${location}`}
+              <span className="font-semibold">{institution}</span> {location && `· ${location}`}
             </p>
           </div>
 
@@ -95,11 +96,11 @@ export default async function EducationDetailPage({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-xs font-mono font-bold text-rose bg-rose-soft/50 hover:bg-rose-soft px-4 py-2 rounded-xl border border-line transition-all shadow-2xs"
               >
-                📄 Voir le diplôme / justificatif ↗
+                Voir le diplôme / justificatif ↗
               </a>
             ) : (
               <span className="inline-flex items-center gap-2 text-xs font-mono font-medium text-muted bg-paper px-3.5 py-1.5 rounded-xl border border-line">
-                ⏳ Document à venir
+                Document à venir
               </span>
             )}
           </div>
@@ -129,7 +130,7 @@ export default async function EducationDetailPage({
               <ul className="space-y-2.5">
                 {keyProjects.map((proj: string, idx: number) => (
                   <li key={idx} className="flex items-start gap-3 text-sm text-muted font-light bg-paper p-3.5 rounded-xl border border-line">
-                    <span className="text-rose-bright font-bold">🚀</span>
+                    <span aria-hidden="true" className="text-rose-bright font-bold">→</span>
                     <span>{proj}</span>
                   </li>
                 ))}
@@ -168,7 +169,7 @@ export default async function EducationDetailPage({
                     key={idx}
                     className="bg-surface text-muted border border-line text-xs font-mono px-3 py-1.5 rounded-lg font-medium shadow-2xs"
                   >
-                    🛠️ {tool}
+                    {tool}
                   </span>
                 ))}
               </div>
