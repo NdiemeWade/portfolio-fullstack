@@ -135,6 +135,28 @@ export default async function ExperienceDetailPage({
               </div>
             )}
 
+            {exp.publications && exp.publications.length > 0 && (
+              <div className="space-y-6">
+                <h2 className="text-2xl font-serif text-gray-900 font-bold">Publications</h2>
+                <div className="w-full h-px bg-purple-200/60" />
+                <ul className="space-y-3">
+                  {exp.publications.map((publication) => (
+                    <li key={publication.url}>
+                      <a
+                        href={publication.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-secondary w-full !justify-between"
+                      >
+                        <span>{publication.title}</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {ceQueJaiAppris.length > 0 && (
               <div className="space-y-6">
                 <h2 className="text-2xl font-serif text-gray-900 font-bold">Ce que j’ai appris</h2>

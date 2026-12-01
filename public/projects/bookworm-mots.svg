@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fichier généré par scripts/generate-figures.mjs : ne pas modifier à la main. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" font-family="system-ui, sans-serif" font-size="15" fill="#6b5560">
+  <rect width="720" height="440" fill="#ffffff"/>
+  <text x="20" y="30" font-size="19" font-weight="700" fill="#2c1820">Mots les plus fréquents d’Alice au pays des merveilles</text>
+  <text x="20" y="56" >12 085 mots analysés, 2 601 différents (hors mots vides)</text>
+  <text x="108" y="95" text-anchor="end">said</text>
+  <path d="M120 80H636Q640 80 640 84V96Q640 100 636 100H120Z" fill="#be185d"/>
+  <text x="648" y="95" font-weight="700" fill="#2c1820">456</text>
+  <text x="108" y="129" text-anchor="end">Alice</text>
+  <path d="M120 114H566.4Q570.4 114 570.4 118V130Q570.4 134 566.4 134H120Z" fill="#be185d"/>
+  <text x="578.4" y="129" font-weight="700" fill="#2c1820">395</text>
+  <text x="108" y="163" text-anchor="end">little</text>
+  <path d="M120 148H258.5Q262.5 148 262.5 152V164Q262.5 168 258.5 168H120Z" fill="#be185d"/>
+  <text x="270.5" y="163" font-weight="700" fill="#2c1820">125</text>
+  <text x="108" y="197" text-anchor="end">one</text>
+  <path d="M120 182H223.2Q227.2 182 227.2 186V198Q227.2 202 223.2 202H120Z" fill="#be185d"/>
+  <text x="235.2" y="197" font-weight="700" fill="#2c1820">94</text>
+  <text x="108" y="231" text-anchor="end">know</text>
+  <path d="M120 216H215.2Q219.2 216 219.2 220V232Q219.2 236 215.2 236H120Z" fill="#be185d"/>
+  <text x="227.2" y="231" font-weight="700" fill="#2c1820">87</text>
+  <text x="108" y="265" text-anchor="end">like</text>
+  <path d="M120 250H211.8Q215.8 250 215.8 254V266Q215.8 270 211.8 270H120Z" fill="#be185d"/>
+  <text x="223.8" y="265" font-weight="700" fill="#2c1820">84</text>
+  <text x="108" y="299" text-anchor="end">went</text>
+  <path d="M120 284H210.6Q214.6 284 214.6 288V300Q214.6 304 210.6 304H120Z" fill="#be185d"/>
+  <text x="222.6" y="299" font-weight="700" fill="#2c1820">83</text>
+  <text x="108" y="333" text-anchor="end">could</text>
+  <path d="M120 318H209.5Q213.5 318 213.5 322V334Q213.5 338 209.5 338H120Z" fill="#be185d"/>
+  <text x="221.5" y="333" font-weight="700" fill="#2c1820">82</text>
+  <text x="108" y="367" text-anchor="end">would</text>
+  <path d="M120 352H209.5Q213.5 352 213.5 356V368Q213.5 372 209.5 372H120Z" fill="#be185d"/>
+  <text x="221.5" y="367" font-weight="700" fill="#2c1820">82</text>
+  <text x="108" y="401" text-anchor="end">thought</text>
+  <path d="M120 386H200.4Q204.4 386 204.4 390V402Q204.4 406 200.4 406H120Z" fill="#be185d"/>
+  <text x="212.4" y="401" font-weight="700" fill="#2c1820">74</text>
+</svg>

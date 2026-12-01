@@ -5,8 +5,9 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 import { SITE } from '@/lib/site'
+import LinkedInButton from '@/components/LinkedInButton'
 
-// Certifications et « Autres » restent accessibles depuis le pied de page.
+// Les certifications restent accessibles depuis le pied de page.
 const NAV_LINKS = [
   { name: 'Accueil', href: '/' },
   { name: 'À propos', href: '/about' },
@@ -14,6 +15,7 @@ const NAV_LINKS = [
   { name: 'Projets', href: '/projects' },
   { name: 'Expériences', href: '/experiences' },
   { name: 'Formation', href: '/education' },
+  { name: 'Langues & intérêts', href: '/others' },
   { name: 'Contact', href: '/contact' },
 ]
 
@@ -43,6 +45,7 @@ export default function Navbar() {
 
   const actions = (
     <>
+      <LinkedInButton className="!px-4 !py-2" />
       <a
         href={SITE.github}
         target="_blank"
@@ -65,7 +68,7 @@ export default function Navbar() {
         </Link>
 
         <nav aria-label="Navigation principale" className="hidden items-center gap-1 xl:flex">
-          {links('rounded-full px-3 py-1.5 text-sm')}
+          {links('rounded-full px-2.5 py-1.5 text-sm')}
         </nav>
 
         <div className="hidden items-center gap-2 xl:flex">{actions}</div>
@@ -90,7 +93,7 @@ export default function Navbar() {
           <nav aria-label="Navigation principale" className="flex flex-col gap-1">
             {links('rounded-xl px-4 py-2.5 text-sm')}
           </nav>
-          <div className="mt-4 grid grid-cols-2 gap-3 border-t border-line pt-4">{actions}</div>
+          <div className="mt-4 grid grid-cols-3 gap-2 border-t border-line pt-4">{actions}</div>
         </div>
       )}
     </header>

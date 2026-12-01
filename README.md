@@ -18,7 +18,7 @@ Next.js (App Router), React, TypeScript, Tailwind CSS 4, Supabase, Resend. Dépl
 
 ```text
 content/                brouillon des projets, compétences et expériences
-scripts/                génération des scripts SQL et de la courbe PPO
+scripts/                génération des scripts SQL et des figures
 supabase/               mise à jour des tables Supabase
 src/app/                pages et API de contact
 src/components/         composants d'interface

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fichier généré par scripts/generate-figures.mjs : ne pas modifier à la main. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" font-family="system-ui, sans-serif" font-size="15" fill="#6b5560">
+  <rect width="720" height="440" fill="#ffffff"/>
+  <text x="20" y="30" font-size="19" font-weight="700" fill="#2c1820">Persona : envoi de la newsletter (n8n)</text>
+  <defs><marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#be185d"/></marker></defs>
+  <text x="20" y="56" >Schéma tracé à partir du fichier du projet</text>
+  <line x1="164" y1="112" x2="212" y2="112" stroke="#be185d" stroke-width="2" marker-end="url(#fleche)"/>
+  <line x1="336" y1="112" x2="384" y2="112" stroke="#be185d" stroke-width="2" marker-end="url(#fleche)"/>
+  <line x1="508" y1="112" x2="556" y2="112" stroke="#be185d" stroke-width="2" marker-end="url(#fleche)"/>
+  <line x1="618" y1="144" x2="618" y2="188" stroke="#be185d" stroke-width="2" marker-end="url(#fleche)"/>
+  <line x1="556" y1="220" x2="508" y2="220" stroke="#be185d" stroke-width="2" marker-end="url(#fleche)"/>
+  <line x1="384" y1="220" x2="336" y2="220" stroke="#be185d" stroke-width="2" marker-end="url(#fleche)"/>
+  <line x1="212" y1="220" x2="164" y2="220" stroke="#be185d" stroke-width="2" marker-end="url(#fleche)"/>
+  <line x1="102" y1="252" x2="102" y2="296" stroke="#be185d" stroke-width="2" marker-end="url(#fleche)"/>
+  <line x1="164" y1="328" x2="212" y2="328" stroke="#be185d" stroke-width="2" marker-end="url(#fleche)"/>
+  <rect x="40" y="80" width="124" height="64" rx="12" fill="#fce7f3" stroke="#be185d"/>
+  <text x="102" y="107" text-anchor="middle" font-weight="600" fill="#2c1820">Déclencheur</text>
+  <text x="102" y="127" text-anchor="middle" font-weight="600" fill="#2c1820">planifié</text>
+  <rect x="212" y="80" width="124" height="64" rx="12" fill="#fce7f3" stroke="#be185d"/>
+  <text x="274" y="107" text-anchor="middle" font-weight="600" fill="#2c1820">Heure</text>
+  <text x="274" y="127" text-anchor="middle" font-weight="600" fill="#2c1820">actuelle</text>
+  <rect x="384" y="80" width="124" height="64" rx="12" fill="#fce7f3" stroke="#be185d"/>
+  <text x="446" y="107" text-anchor="middle" font-weight="600" fill="#2c1820">Abonné</text>
+  <text x="446" y="127" text-anchor="middle" font-weight="600" fill="#2c1820">à servir</text>
+  <rect x="556" y="80" width="124" height="64" rx="12" fill="#fce7f3" stroke="#be185d"/>
+  <text x="618" y="107" text-anchor="middle" font-weight="600" fill="#2c1820">Bon</text>
+  <text x="618" y="127" text-anchor="middle" font-weight="600" fill="#2c1820">jour ?</text>
+  <rect x="556" y="188" width="124" height="64" rx="12" fill="#fce7f3" stroke="#be185d"/>
+  <text x="618" y="215" text-anchor="middle" font-weight="600" fill="#2c1820">Flux RSS</text>
+  <text x="618" y="235" text-anchor="middle" font-weight="600" fill="#2c1820">Le Monde</text>
+  <rect x="384" y="188" width="124" height="64" rx="12" fill="#fce7f3" stroke="#be185d"/>
+  <text x="446" y="215" text-anchor="middle" font-weight="600" fill="#2c1820">Flux RSS</text>
+  <text x="446" y="235" text-anchor="middle" font-weight="600" fill="#2c1820">France 24</text>
+  <rect x="212" y="188" width="124" height="64" rx="12" fill="#fce7f3" stroke="#be185d"/>
+  <text x="274" y="215" text-anchor="middle" font-weight="600" fill="#2c1820">Flux RSS</text>
+  <text x="274" y="235" text-anchor="middle" font-weight="600" fill="#2c1820">Numerama</text>
+  <rect x="40" y="188" width="124" height="64" rx="12" fill="#fce7f3" stroke="#be185d"/>
+  <text x="102" y="215" text-anchor="middle" font-weight="600" fill="#2c1820">Composer</text>
+  <text x="102" y="235" text-anchor="middle" font-weight="600" fill="#2c1820">la sélection</text>
+  <rect x="40" y="296" width="124" height="64" rx="12" fill="#be185d" stroke="#be185d"/>
+  <text x="102" y="323" text-anchor="middle" font-weight="600" fill="#ffffff">Résumer</text>
+  <text x="102" y="343" text-anchor="middle" font-weight="600" fill="#ffffff">les articles</text>
+  <rect x="212" y="296" width="124" height="64" rx="12" fill="#fce7f3" stroke="#be185d"/>
+  <text x="274" y="323" text-anchor="middle" font-weight="600" fill="#2c1820">Envoyer</text>
+  <text x="274" y="343" text-anchor="middle" font-weight="600" fill="#2c1820">par e-mail</text>
+  <line x1="102" y1="382" x2="102" y2="360" stroke="#2c1820" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#fleche)"/>
+  <rect x="27" y="382" width="150" height="46" rx="23" fill="#ffffff" stroke="#2c1820"/>
+  <text x="102" y="410" text-anchor="middle" font-size="13" font-weight="600" fill="#2c1820">Modèle local Ollama</text>
+</svg>

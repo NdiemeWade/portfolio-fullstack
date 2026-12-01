@@ -78,11 +78,6 @@ console.log(`supabase/skills.sql généré (${skills.length} compétences)`)
 // Expériences : les ajouts ne remplacent rien ; seuls l'ordre et le lien du stage changent.
 const experiences = JSON.parse(fs.readFileSync(read('../content/experiences.json'), 'utf8'))
 
-const literal = (value) => {
-  if (typeof value === 'number') return String(value)
-  return `'${String(value).replaceAll("'", "''")}'`
-}
-
 const addExperience = (experience) => {
   const columns = Object.keys(experience)
   const json = JSON.stringify(experience, null, 2)
@@ -96,11 +91,17 @@ on conflict (id) do nothing;
 `
 }
 
-const updateExperience = ({ id, ...changes }) =>
-  `update public.experiences set ${Object.entries(changes)
-    .map(([column, value]) => `${column} = ${literal(value)}`)
-    .join(', ')} where id = ${literal(id)};
+const updateExperience = (changes) => {
+  const columns = Object.keys(changes).filter((c) => c !== 'id')
+  const json = JSON.stringify(changes, null, 2)
+  if (json.includes('$json$')) throw new Error(`Contenu incompatible : ${changes.id}`)
+
+  return `update public.experiences as e set
+${columns.map((c) => `  ${c} = new.${c}`).join(',\n')}
+from jsonb_populate_record(null::public.experiences, $json$${json}$json$::jsonb) as new
+where e.id = new.id;
 `
+}
 
 fs.writeFileSync(
   read('../supabase/experiences.sql'),
@@ -111,7 +112,8 @@ begin;
 
 alter table public.experiences
   add column if not exists github_url text,
-  add column if not exists project_id text;
+  add column if not exists project_id text,
+  add column if not exists publications jsonb;
 
 ${experiences.additions.map(addExperience).join('')}
 ${experiences.updates.map(updateExperience).join('')}
@@ -119,3 +121,10 @@ commit;
 `,
 )
 console.log(`supabase/experiences.sql généré (${experiences.additions.length} ajouts)`)
+
+// Un seul fichier à exécuter : projets, compétences puis expériences.
+const parts = ['projects', 'skills', 'experiences'].map((name) =>
+  fs.readFileSync(read(`../supabase/${name}.sql`), 'utf8'),
+)
+fs.writeFileSync(read('../supabase/tout.sql'), parts.join('\n'))
+console.log('supabase/tout.sql généré')

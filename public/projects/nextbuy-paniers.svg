@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fichier généré par scripts/generate-figures.mjs : ne pas modifier à la main. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" font-family="system-ui, sans-serif" font-size="15" fill="#6b5560">
+  <rect width="720" height="440" fill="#ffffff"/>
+  <text x="20" y="30" font-size="19" font-weight="700" fill="#2c1820">Taille des paniers</text>
+  <text x="20" y="56" >1 357 539 commandes : 10,09 produits en moyenne, médiane de 8</text>
+  <line x1="66" x2="700" y1="372" y2="372" stroke="#c9b5bd"/>
+  <text x="56" y="377" text-anchor="end">0</text>
+  <line x1="66" x2="700" y1="302" y2="302" stroke="#eee3e7"/>
+  <text x="56" y="307" text-anchor="end">25 k</text>
+  <line x1="66" x2="700" y1="232" y2="232" stroke="#eee3e7"/>
+  <text x="56" y="237" text-anchor="end">50 k</text>
+  <line x1="66" x2="700" y1="162" y2="162" stroke="#eee3e7"/>
+  <text x="56" y="167" text-anchor="end">75 k</text>
+  <line x1="66" x2="700" y1="92" y2="92" stroke="#eee3e7"/>
+  <text x="56" y="97" text-anchor="end">100 k</text>
+  <path d="M68.9 372V191.3Q68.9 187.3 72.9 187.3H79.6Q83.6 187.3 83.6 191.3V372Z" fill="#be185d"/>
+  <text x="76.2" y="394" text-anchor="middle">1</text>
+  <path d="M89.3 372V155.7Q89.3 151.7 93.3 151.7H100Q104 151.7 104 155.7V372Z" fill="#be185d"/>
+  <path d="M109.8 372V131.9Q109.8 127.9 113.8 127.9H120.5Q124.5 127.9 124.5 131.9V372Z" fill="#be185d"/>
+  <path d="M130.2 372V112.4Q130.2 108.4 134.2 108.4H140.9Q144.9 108.4 144.9 112.4V372Z" fill="#be185d"/>
+  <path d="M150.7 372V105.1Q150.7 101.1 154.7 101.1H161.4Q165.4 101.1 165.4 105.1V372Z" fill="#be185d"/>
+  <text x="158" y="394" text-anchor="middle">5</text>
+  <path d="M171.1 372V107.1Q171.1 103.1 175.1 103.1H181.8Q185.8 103.1 185.8 107.1V372Z" fill="#be185d"/>
+  <path d="M191.6 372V115.2Q191.6 111.2 195.6 111.2H202.3Q206.3 111.2 206.3 115.2V372Z" fill="#be185d"/>
+  <path d="M212 372V135.1Q212 131.1 216 131.1H222.7Q226.7 131.1 226.7 135.1V372Z" fill="#be185d"/>
+  <path d="M232.5 372V157.6Q232.5 153.6 236.5 153.6H243.2Q247.2 153.6 247.2 157.6V372Z" fill="#be185d"/>
+  <path d="M252.9 372V180.6Q252.9 176.6 256.9 176.6H263.7Q267.7 176.6 267.7 180.6V372Z" fill="#be185d"/>
+  <text x="260.3" y="394" text-anchor="middle">10</text>
+  <path d="M273.4 372V201.7Q273.4 197.7 277.4 197.7H284.1Q288.1 197.7 288.1 201.7V372Z" fill="#be185d"/>
+  <path d="M293.8 372V220Q293.8 216 297.8 216H304.6Q308.6 216 308.6 220V372Z" fill="#be185d"/>
+  <path d="M314.3 372V238Q314.3 234 318.3 234H325Q329 234 329 238V372Z" fill="#be185d"/>
+  <path d="M334.7 372V253.4Q334.7 249.4 338.7 249.4H345.5Q349.5 249.4 349.5 253.4V372Z" fill="#be185d"/>
+  <path d="M355.2 372V267.4Q355.2 263.4 359.2 263.4H365.9Q369.9 263.4 369.9 267.4V372Z" fill="#be185d"/>
+  <text x="362.5" y="394" text-anchor="middle">15</text>
+  <path d="M375.6 372V280.1Q375.6 276.1 379.6 276.1H386.4Q390.4 276.1 390.4 280.1V372Z" fill="#be185d"/>
+  <path d="M396.1 372V292Q396.1 288 400.1 288H406.8Q410.8 288 410.8 292V372Z" fill="#be185d"/>
+  <path d="M416.5 372V302.3Q416.5 298.3 420.5 298.3H427.3Q431.3 298.3 431.3 302.3V372Z" fill="#be185d"/>
+  <path d="M437 372V311.4Q437 307.4 441 307.4H447.7Q451.7 307.4 451.7 311.4V372Z" fill="#be185d"/>
+  <path d="M457.4 372V319.6Q457.4 315.6 461.4 315.6H468.2Q472.2 315.6 472.2 319.6V372Z" fill="#be185d"/>
+  <text x="464.8" y="394" text-anchor="middle">20</text>
+  <path d="M477.9 372V326.3Q477.9 322.3 481.9 322.3H488.6Q492.6 322.3 492.6 326.3V372Z" fill="#be185d"/>
+  <path d="M498.3 372V333Q498.3 329 502.3 329H509.1Q513.1 329 513.1 333V372Z" fill="#be185d"/>
+  <path d="M518.8 372V338.1Q518.8 334.1 522.8 334.1H529.5Q533.5 334.1 533.5 338.1V372Z" fill="#be185d"/>
+  <path d="M539.3 372V344Q539.3 340 543.3 340H550Q554 340 554 344V372Z" fill="#be185d"/>
+  <path d="M559.7 372V348.2Q559.7 344.2 563.7 344.2H570.4Q574.4 344.2 574.4 348.2V372Z" fill="#be185d"/>
+  <text x="567.1" y="394" text-anchor="middle">25</text>
+  <path d="M580.2 372V351.9Q580.2 347.9 584.2 347.9H590.9Q594.9 347.9 594.9 351.9V372Z" fill="#be185d"/>
+  <path d="M600.6 372V355.6Q600.6 351.6 604.6 351.6H611.3Q615.3 351.6 615.3 355.6V372Z" fill="#be185d"/>
+  <path d="M621.1 372V358.1Q621.1 354.1 625.1 354.1H631.8Q635.8 354.1 635.8 358.1V372Z" fill="#be185d"/>
+  <path d="M641.5 372V360.5Q641.5 356.5 645.5 356.5H652.2Q656.2 356.5 656.2 360.5V372Z" fill="#be185d"/>
+  <path d="M662 372V362.9Q662 358.9 666 358.9H672.7Q676.7 358.9 676.7 362.9V372Z" fill="#be185d"/>
+  <path d="M682.4 372V298.5Q682.4 294.5 686.4 294.5H693.1Q697.1 294.5 697.1 298.5V372Z" fill="#be185d"/>
+  <text x="689.8" y="394" text-anchor="middle">31+</text>
+  <text x="383" y="424" text-anchor="middle">Nombre de produits dans la commande</text>
+</svg>

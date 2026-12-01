@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 
 export const metadata = {
-  title: 'Informations Complémentaires | Ndiémé Wade',
+  title: 'Langues et centres d’intérêt | Ndiémé Wade',
 };
 
 export default async function OthersPage() {
@@ -43,10 +43,10 @@ export default async function OthersPage() {
             Profil & Intérêts
           </span>
           <h1 className="text-4xl sm:text-5xl font-serif font-bold text-[#2C1820]">
-            Autres Informations<span className="text-[#EC4899]">.</span>
+            Langues & intérêts<span className="text-[#EC4899]">.</span>
           </h1>
           <p className="text-sm font-light text-[#5C404E] max-w-xl mx-auto">
-            Langues pratiquées, permis de conduire, centres d’intérêt, passions et engagements personnels.
+            Langues pratiquées, mobilité, centres d’intérêt et engagements personnels.
           </p>
         </div>
 
