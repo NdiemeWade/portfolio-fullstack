@@ -13,7 +13,7 @@ export default function Contact({ asPage = false }: { asPage?: boolean }) {
   ]
 
   return (
-    <section id="contact" className="border-t border-line bg-white py-16">
+    <section id="contact" className="border-t border-line bg-surface py-16">
       <div className="container-page grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
         <div className="space-y-5 lg:col-span-5">
           <span className="eyebrow">Prenons contact</span>

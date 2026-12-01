@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 import { SITE } from '@/lib/site'
 import LinkedInButton from '@/components/LinkedInButton'
+import ThemeToggle from '@/components/ThemeToggle'
 
 // Les certifications restent accessibles depuis le pied de page.
 const NAV_LINKS = [
@@ -71,7 +72,12 @@ export default function Navbar() {
           {links('rounded-full px-2.5 py-1.5 text-sm')}
         </nav>
 
-        <div className="hidden items-center gap-2 xl:flex">{actions}</div>
+        <div className="hidden items-center gap-2 xl:flex">
+          {actions}
+          <ThemeToggle />
+        </div>
+
+        <ThemeToggle className="ml-auto xl:hidden" />
 
         <button
           type="button"
@@ -88,7 +94,7 @@ export default function Navbar() {
       {isOpen && (
         <div
           id="menu-mobile"
-          className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-line bg-white px-4 pb-6 pt-3 shadow-lg xl:hidden"
+          className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-line bg-surface px-4 pb-6 pt-3 shadow-lg xl:hidden"
         >
           <nav aria-label="Navigation principale" className="flex flex-col gap-1">
             {links('rounded-xl px-4 py-2.5 text-sm')}

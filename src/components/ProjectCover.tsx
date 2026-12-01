@@ -20,7 +20,7 @@ export default function ProjectCover({ project }: { project: Project }) {
   }
 
   return (
-    <div className="flex h-48 w-full flex-col justify-end overflow-hidden bg-linear-to-br from-ink via-[#52203a] to-[#7c2d62] p-6 text-white">
+    <div className="flex h-48 w-full flex-col justify-end overflow-hidden bg-linear-to-br from-[#2c1820] via-[#52203a] to-[#7c2d62] p-6 text-white">
       <span className="font-serif text-4xl font-bold leading-none sm:text-5xl">
         {project.highlightValue ?? project.title.charAt(0)}
       </span>

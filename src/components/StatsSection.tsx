@@ -15,7 +15,7 @@ export default function StatsSection({ projectsCount, internshipsCount }: StatsS
   ]
 
   return (
-    <section aria-label="Repères" className="border-y border-line bg-white">
+    <section aria-label="Repères" className="border-y border-line bg-surface">
       <dl className="container-page grid grid-cols-2 gap-6 py-8 md:grid-cols-4">
         {stats.map((stat) => (
           <div key={stat.label} className="flex flex-col-reverse text-center">

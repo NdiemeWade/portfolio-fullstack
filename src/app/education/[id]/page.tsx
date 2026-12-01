@@ -51,37 +51,37 @@ export default async function EducationDetailPage({
   const keyProjects = toArray(edu.key_projects || edu.projets || edu.projects);
 
   return (
-    <div className="min-h-screen bg-[#FAF7F8] text-[#2C1820] pt-28 pb-16 px-4 sm:px-8">
+    <div className="min-h-screen bg-paper text-ink pt-28 pb-16 px-4 sm:px-8">
       <div className="max-w-4xl mx-auto space-y-8">
         
         {/* BOUTON RETOUR À L'ÉDUCATION */}
         <div>
           <Link
             href="/education"
-            className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#BE185D] border border-[#F472B6]/30 rounded-xl px-4 py-2 bg-white hover:bg-[#FCE7F3]/40 transition-colors shadow-2xs"
+            className="inline-flex items-center gap-2 text-xs font-mono font-bold text-rose border border-line rounded-xl px-4 py-2 bg-surface hover:bg-rose-soft/40 transition-colors shadow-2xs"
           >
             ← Retour aux formations
           </Link>
         </div>
 
         {/* EN-TÊTE DE LA FORMATION */}
-        <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#F472B6]/30 shadow-2xs space-y-4">
+        <div className="bg-surface p-6 sm:p-8 rounded-2xl border border-line shadow-2xs space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             {period && (
-              <span className="uppercase text-[10px] tracking-wider font-mono font-bold px-2.5 py-1 rounded-md bg-[#FCE7F3] text-[#BE185D] border border-[#F472B6]/30">
+              <span className="uppercase text-[10px] tracking-wider font-mono font-bold px-2.5 py-1 rounded-md bg-rose-soft text-rose border border-line">
                 {period}
               </span>
             )}
-            <span className="text-xs font-mono text-[#8C5873] bg-[#FAF7F8] px-3 py-1 rounded-full border border-[#F472B6]/20">
+            <span className="text-xs font-mono text-muted bg-paper px-3 py-1 rounded-full border border-line">
               🎓 Status : {status}
             </span>
           </div>
 
           <div>
-            <h1 className="text-3xl sm:text-4xl font-serif text-[#2C1820] font-bold">
+            <h1 className="text-3xl sm:text-4xl font-serif text-ink font-bold">
               {degree}
             </h1>
-            <p className="text-base text-[#5C404E] font-serif mt-1">
+            <p className="text-base text-muted font-serif mt-1">
               <span className="font-semibold">{institution}</span> {location && `· 📍 ${location}`}
             </p>
           </div>
@@ -93,12 +93,12 @@ export default async function EducationDetailPage({
                 href={diplomaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#BE185D] bg-[#FCE7F3]/50 hover:bg-[#FCE7F3] px-4 py-2 rounded-xl border border-[#F472B6]/30 transition-all shadow-2xs"
+                className="inline-flex items-center gap-2 text-xs font-mono font-bold text-rose bg-rose-soft/50 hover:bg-rose-soft px-4 py-2 rounded-xl border border-line transition-all shadow-2xs"
               >
                 📄 Voir le diplôme / justificatif ↗
               </a>
             ) : (
-              <span className="inline-flex items-center gap-2 text-xs font-mono font-medium text-[#8C5873] bg-[#FAF7F8] px-3.5 py-1.5 rounded-xl border border-[#F472B6]/20">
+              <span className="inline-flex items-center gap-2 text-xs font-mono font-medium text-muted bg-paper px-3.5 py-1.5 rounded-xl border border-line">
                 ⏳ Document à venir
               </span>
             )}
@@ -106,15 +106,15 @@ export default async function EducationDetailPage({
         </div>
 
         {/* DÉTAILS DE LA FORMATION */}
-        <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#F472B6]/30 shadow-2xs space-y-8">
+        <div className="bg-surface p-6 sm:p-8 rounded-2xl border border-line shadow-2xs space-y-8">
           
           {/* PRÉSENTATION DU PROGRAMME */}
           {description && (
             <div>
-              <h2 className="text-lg font-serif font-bold text-[#2C1820] mb-3 border-b border-[#F472B6]/20 pb-2">
+              <h2 className="text-lg font-serif font-bold text-ink mb-3 border-b border-line pb-2">
                 Présentation du programme
               </h2>
-              <p className="text-sm text-[#5C404E] leading-relaxed font-light whitespace-pre-line">
+              <p className="text-sm text-muted leading-relaxed font-light whitespace-pre-line">
                 {description}
               </p>
             </div>
@@ -123,13 +123,13 @@ export default async function EducationDetailPage({
           {/* PROJETS ACADÉMIQUES */}
           {keyProjects.length > 0 && (
             <div>
-              <h2 className="text-lg font-serif font-bold text-[#2C1820] mb-4 border-b border-[#F472B6]/20 pb-2">
+              <h2 className="text-lg font-serif font-bold text-ink mb-4 border-b border-line pb-2">
                 Projets académiques & Réalisations
               </h2>
               <ul className="space-y-2.5">
                 {keyProjects.map((proj: string, idx: number) => (
-                  <li key={idx} className="flex items-start gap-3 text-sm text-[#5C404E] font-light bg-[#FAF7F8] p-3.5 rounded-xl border border-[#F472B6]/20">
-                    <span className="text-[#EC4899] font-bold">🚀</span>
+                  <li key={idx} className="flex items-start gap-3 text-sm text-muted font-light bg-paper p-3.5 rounded-xl border border-line">
+                    <span className="text-rose-bright font-bold">🚀</span>
                     <span>{proj}</span>
                   </li>
                 ))}
@@ -140,14 +140,14 @@ export default async function EducationDetailPage({
           {/* MATIÈRES & LANGAGES */}
           {courses.length > 0 && (
             <div>
-              <h2 className="text-lg font-serif font-bold text-[#2C1820] mb-4 border-b border-[#F472B6]/20 pb-2">
+              <h2 className="text-lg font-serif font-bold text-ink mb-4 border-b border-line pb-2">
                 Matières & Compétences acquises
               </h2>
               <div className="flex flex-wrap gap-2">
                 {courses.map((course: string, idx: number) => (
                   <span
                     key={idx}
-                    className="bg-[#FCE7F3]/60 text-[#BE185D] border border-[#F472B6]/30 text-xs font-mono px-3 py-1.5 rounded-lg font-medium"
+                    className="bg-rose-soft/60 text-rose border border-line text-xs font-mono px-3 py-1.5 rounded-lg font-medium"
                   >
                     {course}
                   </span>
@@ -159,14 +159,14 @@ export default async function EducationDetailPage({
           {/* OUTILS ET TECHNOLOGIES */}
           {tools.length > 0 && (
             <div>
-              <h2 className="text-lg font-serif font-bold text-[#2C1820] mb-4 border-b border-[#F472B6]/20 pb-2">
+              <h2 className="text-lg font-serif font-bold text-ink mb-4 border-b border-line pb-2">
                 Outils & Environnements
               </h2>
               <div className="flex flex-wrap gap-2">
                 {tools.map((tool: string, idx: number) => (
                   <span
                     key={idx}
-                    className="bg-white text-[#5C404E] border border-[#F472B6]/30 text-xs font-mono px-3 py-1.5 rounded-lg font-medium shadow-2xs"
+                    className="bg-surface text-muted border border-line text-xs font-mono px-3 py-1.5 rounded-lg font-medium shadow-2xs"
                   >
                     🛠️ {tool}
                   </span>
@@ -181,7 +181,7 @@ export default async function EducationDetailPage({
         <div className="pt-4">
           <Link
             href="/education"
-            className="inline-flex items-center gap-2 border border-[#F472B6]/30 bg-white hover:bg-[#FCE7F3]/40 text-[#BE185D] text-xs font-mono px-6 py-3 rounded-xl transition-colors shadow-2xs font-bold"
+            className="inline-flex items-center gap-2 border border-line bg-surface hover:bg-rose-soft/40 text-rose text-xs font-mono px-6 py-3 rounded-xl transition-colors shadow-2xs font-bold"
           >
             ← Retour aux formations
           </Link>

@@ -15,6 +15,8 @@ export interface Experience {
   ce_que_j_ai_appris?: unknown
   technologies?: unknown
   github_url?: string
+  /** Attestation affichée sur la page de l’expérience. */
+  certificate_url?: string | null
   /** Publications liées, par exemple sur LinkedIn. */
   publications?: { title: string; url: string }[] | null
   /** Fiche du portfolio liée à l'expérience. */

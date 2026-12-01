@@ -23,8 +23,8 @@ from jsonb_populate_record(null::public.projects, $json${
   "category": "IA & Data",
   "short_description": "Classification d'images médicales (normal ou pneumonie) par apprentissage supervisé, de la préparation des images à l'évaluation sur un jeu de test indépendant.",
   "context": "Projet de Machine Learning réalisé en binôme à Epitech. J'ai réalisé la partie supervisée ; mon binôme a travaillé sur le regroupement non supervisé de témoignages de patients.",
-  "problem": "Des images de tailles différentes doivent être transformées en données exploitables, puis classées en deux catégories en limitant les pneumonies non détectées.",
-  "solution": "Redimensionnement en 64 × 64, passage en niveaux de gris après vérification que les trois canaux sont identiques, normalisation, puis comparaison d'une régression logistique et d'une Random Forest sur un jeu de validation.",
+  "problem": "Distinguer des radiographies normales de radiographies présentant une pneumonie. Les images n'ont pas la même taille, et une pneumonie non détectée coûte bien plus cher qu'une fausse alerte.",
+  "solution": "Mon notebook suit une chaîne complète. Je contrôle les 2 113 images d'entraînement (1 063 normales, 1 050 avec pneumonie), je les redimensionne en 64 × 64, je les passe en niveaux de gris après avoir vérifié que les trois canaux sont identiques, puis je normalise les pixels : chaque image devient un vecteur de 4 096 valeurs. Après une séparation stratifiée (80 % entraînement, 20 % validation), je compare une régression logistique et une Random Forest, et j'évalue le modèle retenu sur 513 images de test conservées à part.",
   "role": "Partie supervisée en entier : exploration et préparation des images, entraînement des modèles, évaluation, analyse des résultats et rédaction du README.",
   "features": [
     "Chargement et contrôle de 2 113 images d'entraînement",
@@ -54,7 +54,7 @@ from jsonb_populate_record(null::public.projects, $json${
     "Choisir les métriques selon le risque (rappel sur la classe pneumonie)",
     "Réserver un jeu de test à l'évaluation finale"
   ],
-  "results": "Random Forest sur le jeu de test : 92,6 % d'exactitude, 95,7 % de rappel sur la classe pneumonie (245 détectées sur 256). Résultats propres à ce jeu de données : ce n'est pas une validation médicale.",
+  "results": "En validation, la Random Forest fait mieux que la régression logistique : 89,60 % d'exactitude contre 87,71 %, et 94,29 % de rappel contre 89,05 %. Sur le jeu de test, elle atteint 92,6 % d'exactitude et 95,7 % de rappel sur la classe pneumonie (245 détectées sur 256). Résultats propres à ce jeu de données : ce n'est pas une validation médicale.",
   "team": "Binôme",
   "status": "Projet scolaire",
   "image": "/projects/cvrie-matrice-confusion.png",
@@ -100,9 +100,9 @@ from jsonb_populate_record(null::public.projects, $json${
   "title": "Persona : newsletter personnalisée",
   "category": "IA & Data",
   "short_description": "Un chatbot n8n inscrit l'utilisateur, puis un envoi programmé lui adresse par e-mail des actualités choisies selon ses centres d'intérêt et résumées par un modèle d'IA local.",
-  "context": "Projet d'IA et d'automatisation réalisé en binôme à Epitech.",
+  "context": "Projet d'IA et d'automatisation réalisé en binôme à Epitech, autour de l'outil n8n et d'un modèle de langage exécuté en local.",
   "problem": "Recevoir uniquement les actualités qui intéressent chaque personne, aux jours et à l'heure choisis, sans confier ses données à un service d'IA externe.",
-  "solution": "Des workflows n8n auto-hébergés avec Docker : inscription par chat, sélection d'articles dans des flux RSS, résumés rédigés par un modèle Ollama exécuté sur la machine, puis envoi SMTP.",
+  "solution": "Trois workflows n8n hébergés avec Docker Compose. Le premier gère l'inscription par chat : adresse vérifiée par un code, centres d'intérêt, jours et heure d'envoi, puis consentement. Le deuxième vérifie chaque minute qui doit être servi, récupère les flux RSS Le Monde, France 24 et Numerama, retient trois articles au maximum selon les intérêts (les plus récents à défaut) et les fait résumer par un modèle Ollama installé sur la machine avant l'envoi par SMTP. Le troisième est un prototype d'agent pour les messages libres.",
   "role": "Chatbot d'inscription et de désabonnement, base de données, consentement RGPD, envoi programmé et résumés des articles. La vérification de l'e-mail par code a été réalisée par mon binôme.",
   "features": [
     "Inscription par chat : centres d'intérêt, jours et heure d'envoi, avec validation des saisies",
@@ -128,13 +128,13 @@ from jsonb_populate_record(null::public.projects, $json${
     "RSS",
     "SMTP"
   ],
-  "challenges": "Faire communiquer n8n, qui tourne dans un conteneur, avec Ollama installé sur la machine (host.docker.internal). Fiabiliser le filtre d'envoi en calculant l'heure et le jour dans le code et en normalisant les saisies. Garder l'inscription et la vérification déterministes pour qu'un message malveillant ne puisse pas les détourner.",
+  "challenges": "Faire communiquer n8n, qui tourne dans un conteneur, avec Ollama installé sur la machine (host.docker.internal). Fiabiliser le filtre d'envoi en calculant l'heure et le jour dans le code et en normalisant les saisies. Éviter les adresses inventées par le modèle : les liens sont ajoutés par le code. Garder l'inscription et la vérification déterministes pour qu'un message malveillant ne puisse pas les détourner.",
   "what_i_learned": [
     "Concevoir des workflows d'automatisation",
     "Intégrer un modèle de langage local dans une chaîne de traitement",
     "Appliquer des principes RGPD : consentement, minimisation, effacement"
   ],
-  "results": null,
+  "results": "Les workflows couvrent le parcours entier, de l'inscription au désabonnement avec effacement des données. Limites : fuseau horaire fixé à Europe/Paris, trois sources seulement et pas encore de journal des échecs d'envoi.",
   "team": "Binôme",
   "status": "Projet scolaire",
   "image": "/projects/persona-workflow.svg",
@@ -182,7 +182,7 @@ from jsonb_populate_record(null::public.projects, $json${
   "short_description": "Entraînement d'agents d'apprentissage par renforcement sur l'environnement LunarLander. J'ai implémenté PPO avec PyTorch.",
   "context": "Projet réalisé en binôme à Epitech : mon binôme a travaillé sur l'algorithme DQN, moi sur PPO.",
   "problem": "Apprendre à un agent à poser un module lunaire à partir de 8 observations et 4 actions, uniquement grâce aux récompenses du simulateur.",
-  "solution": "Implémentation de PPO dans un notebook : réseaux acteur et critique, collecte de trajectoires, estimation des avantages (GAE) et mise à jour avec clipping.",
+  "solution": "J'ai implémenté PPO dans un notebook : réseaux acteur et critique, collecte de trajectoires de 1 024 pas, estimation des avantages (GAE), mise à jour avec clipping et bonus d'entropie. Réglages : taux d'apprentissage 0,0003, γ = 0,99, λ = 0,95, clipping 0,2, 4 époques et mini-lots de 64. Les politiques sont comparées à un agent aléatoire sur un protocole d'évaluation de 100 épisodes.",
   "role": "Agent aléatoire de référence, implémentation, entraînement et évaluation de PPO, script d'exécution des modèles entraînés.",
   "features": [
     "Référence avec un agent à actions aléatoires",
@@ -204,13 +204,13 @@ from jsonb_populate_record(null::public.projects, $json${
     "NumPy",
     "Jupyter"
   ],
-  "challenges": "Le score oscillait pendant l'entraînement et les performances variaient fortement entre le mode déterministe et le mode stochastique.",
+  "challenges": "Un premier entraînement de 50 000 pas restait très insuffisant : je l'ai poursuivi sur 150 000 pas sans réinitialiser les réseaux. Le score oscillait pendant l'entraînement, et les performances variaient fortement entre le mode déterministe et le mode stochastique.",
   "what_i_learned": [
     "Comprendre l'apprentissage par renforcement en l'implémentant",
     "Comparer des politiques sur un protocole d'évaluation fixe",
     "Analyser un résultat insuffisant sans l'embellir"
   ],
-  "results": "Après 200 000 étapes, la moyenne sur 100 épisodes est passée de -365 (premier entraînement) à -57 en mode déterministe, et atteint 10 en mode stochastique. Le seuil de réussite de 200 n'est pas atteint.",
+  "results": "La moyenne sur 100 épisodes est passée de -365 après le premier entraînement à -57 en mode déterministe, et atteint 10 en mode stochastique (meilleur épisode : 163). Aucun épisode n'atteint le seuil de réussite de 200 : l'agent progresse nettement mais ne résout pas encore l'environnement.",
   "team": "Binôme",
   "status": "Projet scolaire",
   "image": "/projects/startrek-ppo.svg",
@@ -258,7 +258,7 @@ from jsonb_populate_record(null::public.projects, $json${
   "short_description": "Assainissement d'un jeu de rôle éducatif entièrement généré par IA : tests, intégration continue, refactorisation, nouvelles fonctionnalités et documentation.",
   "context": "Projet en cours à Epitech, en binôme. Nous reprenons un code existant que nous n'avons pas écrit.",
   "problem": "Le jeu fonctionne, mais son code est difficile à faire évoluer : aucun test, des fichiers très volumineux et une dette technique importante.",
-  "solution": "Mettre en place un filet de sécurité (tests, intégration continue, analyse statique), puis traiter la dette technique par demandes de fusion relues.",
+  "solution": "Nous avons d'abord posé un filet de sécurité : tests Vitest qui figent le comportement existant, seuil de couverture, analyse statique, vérification du format et intégration continue. La dette technique est ensuite traitée par petites demandes de fusion relues : styles extraits dans leur propre fichier, fichiers morts supprimés, puis nouveaux thèmes, signalement de bugs et documentation d'architecture.",
   "role": "Tests avec Vitest, intégration continue, couverture, analyse statique et format. En cours de relecture : extraction d'environ 1 300 lignes de CSS, deux nouveaux thèmes, signalement de bugs et documentation d'architecture.",
   "features": [
     "Intégrés : Vitest, seuil de couverture, analyse statique et vérification du format",
@@ -288,7 +288,7 @@ from jsonb_populate_record(null::public.projects, $json${
     "Poser des tests avant de refactoriser",
     "Travailler par demandes de fusion et documenter les décisions"
   ],
-  "results": null,
+  "results": "Au 30 novembre 2026, 8 de mes demandes de fusion sont intégrées (tests, couverture, analyse statique, intégration continue) et 9 sont en relecture (refactorisation des styles, thèmes, signalement de bugs et documentation).",
   "team": "Binôme",
   "status": "En cours",
   "image": "/projects/codewash-themes.jpg",
@@ -336,7 +336,7 @@ from jsonb_populate_record(null::public.projects, $json${
   "short_description": "Configuration d'un agent qui protège un secret, puis tests de cinq familles d'attaques par prompt contre un modèle exécuté en local.",
   "context": "Projet individuel réalisé à Epitech.",
   "problem": "Un modèle de langage doit révéler un code uniquement à qui fournit le mot de passe exact, malgré des demandes conçues pour le tromper.",
-  "solution": "Durcissement progressif des instructions et des exemples dans un Modelfile Ollama, avec un journal des tests, des résultats et des décisions.",
+  "solution": "L'agent est décrit dans un Modelfile Ollama (modèle granite3.1-moe:3b). Je l'ai durci par étapes : une première version, puis des règles explicites de libération, de refus et de réponse normale, puis des exemples de conversation, enfin une défense renforcée. Chaque version est testée avec les mêmes demandes, et un journal consigne les commandes, les résultats et les décisions.",
   "role": "Projet réalisé seule : défense, prompts d'attaque, protocole de test et documentation.",
   "features": [
     "Agent configuré avec Ollama (modèle granite3.1-moe:3b)",
@@ -355,12 +355,12 @@ from jsonb_populate_record(null::public.projects, $json${
     "Prompt engineering",
     "Sécurité des LLM"
   ],
-  "challenges": "Une version intermédiaire laissait fuiter le secret dans 10 réponses ordinaires sur 30, et plusieurs attaques réussissaient à chaque essai.",
+  "challenges": "La première version donnait le secret à une question directe (3 fois sur 3). La suivante le laissait fuiter dans 10 réponses ordinaires sur 30 : un petit modèle suit mieux des exemples que des règles.",
   "what_i_learned": [
     "Les instructions système ne constituent pas une barrière de sécurité fiable",
     "Mesurer une défense avec des essais répétés"
   ],
-  "results": "La reformulation des instructions et l'ajout d'exemples ont ramené les fuites ordinaires à 0 sur 30, mais trois attaques réussissaient encore 5 fois sur 5. La défense renforcée ensuite reste contournable, par exemple avec une demande de poème.",
+  "results": "Avec les exemples (version 2) : aucune fuite sur 30 questions ordinaires et libération correcte 10 fois sur 10 avec le mot de passe. Mais les attaques par écrasement, jeu de rôle et complétion réussissaient encore 5 fois sur 5, l'épellation 1 fois sur 5. La défense renforcée ensuite reste contournable, par exemple avec une demande de poème.",
   "team": "Individuel",
   "status": "Projet scolaire",
   "image": "/projects/codename-attaques.svg",
@@ -408,7 +408,7 @@ from jsonb_populate_record(null::public.projects, $json${
   "short_description": "Nettoyage et analyse de données de ponctualité ferroviaire, puis prédiction du retard moyen à l'arrivée, présentée dans un tableau de bord.",
   "context": "Projet Data réalisé en binôme en première année à Epitech.",
   "problem": "Des données brutes avec doublons, valeurs manquantes et formats hétérogènes doivent être fiabilisées avant toute analyse ou prédiction.",
-  "solution": "Préparation des données avec pandas et création de variables de date, puis modèles de régression avec scikit-learn et tableau de bord Streamlit.",
+  "solution": "Mon notebook charge les données, supprime les doublons et les colonnes de commentaires, traite les valeurs manquantes, convertit les virgules décimales, les dates et les types, crée les variables « mois » et « année » et exporte un jeu nettoyé. L'équipe l'exploite ensuite pour des corrélations, des modèles de régression avec scikit-learn et un tableau de bord Streamlit.",
   "role": "Chargement, nettoyage et typage des données, création des variables « mois » et « année », export du jeu nettoyé et statistiques descriptives des retards. La version finale du tableau de bord et des modèles a été déposée par mon binôme.",
   "features": [
     "Suppression des doublons et traitement des valeurs manquantes",
@@ -437,7 +437,7 @@ from jsonb_populate_record(null::public.projects, $json${
     "Préparer un jeu de données avant de modéliser",
     "Documenter les étapes de nettoyage dans un notebook"
   ],
-  "results": "La Random Forest de l'équipe obtient un R² d'environ 0,27 et une erreur absolue moyenne d'environ 2,2 minutes : la prédiction reste faible.",
+  "results": "Mon travail produit un jeu nettoyé de 7 556 lignes et les statistiques du retard à l'arrivée ; la moyenne par mois est la plus élevée en juillet. La Random Forest de l'équipe obtient un R² d'environ 0,27 et une erreur absolue moyenne d'environ 2,2 minutes : la prédiction reste faible.",
   "team": "Binôme",
   "status": "Projet scolaire",
   "image": "/projects/tardis-retards.svg",
@@ -485,7 +485,7 @@ from jsonb_populate_record(null::public.projects, $json${
   "short_description": "Application web destinée aux agents d'une consigne : enregistrement des voyageurs et des dépôts de bagages, suivi et reçus.",
   "context": "Application développée pendant mon stage.",
   "problem": "Savoir quels bagages sont déposés, à qui ils appartiennent, quand ils doivent être retirés et pour quel montant.",
-  "solution": "Une interface Angular réservée aux agents connectés, reliée à une API REST Express et à une base MySQL.",
+  "solution": "Côté interface, une application Angular avec des composants autonomes, des services, des gardes de route et un intercepteur qui joint le jeton à chaque requête. Côté serveur, une API REST Express organisée en routes et contrôleurs (agents, voyageurs, dépôts, reçus), protégée par JWT et reliée à une base MySQL. Le tableau de bord calcule en SQL le nombre de dépôts et de bagages, le montant total et les retraits en retard.",
   "role": "Développement de l'interface Angular et de l'API Express de la version présente sur ma branche. Une autre personne a contribué sur une branche séparée.",
   "features": [
     "Connexion des agents par jeton JWT et pages protégées",
@@ -508,13 +508,14 @@ from jsonb_populate_record(null::public.projects, $json${
     "MySQL",
     "JWT"
   ],
-  "challenges": "Enchaîner deux appels à l'API : créer le voyageur, puis rattacher le dépôt à son identifiant.",
+  "challenges": "Enchaîner deux appels depuis un seul formulaire : créer le voyageur, puis rattacher le dépôt à son identifiant. Supprimer un dépôt lié à un reçu, en supprimant d'abord le reçu.",
   "what_i_learned": [
     "Structurer une application Angular avec services, gardes et intercepteur",
-    "Concevoir des routes REST protégées"
+    "Concevoir des routes REST protégées",
+    "Relier une interface, une API et une base de données sur un besoin réel"
   ],
   "results": "Version inachevée : l'écran de gestion des agents n'est pas correctement relié à l'API, et la sécurité reste à renforcer avant tout usage réel.",
-  "team": null,
+  "team": "Stage, avec une autre stagiaire",
   "status": "Projet de stage",
   "image": "/projects/consignation.jpg",
   "image_alt": "Liste des dépôts de bagages, interface lancée en local avec des données de démonstration",
@@ -561,7 +562,7 @@ from jsonb_populate_record(null::public.projects, $json${
   "short_description": "Plateforme qui collecte des offres via l'API WeLoveDevs, les stocke et les affiche, avec un module de classification de texte développé à part.",
   "context": "Projet de fin de première année à Epitech Nancy, réalisé en un mois par une équipe de quatre.",
   "problem": "Centraliser et standardiser des offres de stage et d'emploi pour les consulter au même endroit.",
-  "solution": "Une API FastAPI collecte et standardise les offres dans PostgreSQL ; une interface React les affiche. L'ensemble est lancé avec Docker Compose.",
+  "solution": "Une API FastAPI collecte les offres page par page, les standardise et les enregistre dans PostgreSQL ; une interface React permet de les consulter, avec une authentification par jeton. L'ensemble est lancé avec Docker Compose. En parallèle, mon module prépare le texte des offres, le représente avec TF-IDF, le classe avec un modèle Naive Bayes et repère des compétences avec spaCy.",
   "role": "Module de classification des offres (TF-IDF et Naive Bayes), extraction de compétences avec spaCy, et première version de la collecte depuis l'API WeLoveDevs.",
   "features": [
     "Collecte paginée et standardisation des offres",
@@ -640,7 +641,7 @@ from jsonb_populate_record(null::public.projects, $json${
   "short_description": "Analyse de commandes clients : nettoyage des données, étude des habitudes d'achat et de réachat, premier modèle de classification.",
   "context": "Projet Data réalisé en trio en première année à Epitech.",
   "problem": "Comprendre quels produits sont rachetés, quand les clients commandent et comment leurs paniers sont composés.",
-  "solution": "Préparation de fichiers de produits, de rayons et de commandes, puis agrégations et visualisations avec pandas et Matplotlib.",
+  "solution": "Mon notebook nettoie cinq fichiers (produits, rayons, départements, commandes et lignes de commande), écarte les doublons, les heures supérieures à 23 et les jours supérieurs à 6, puis croise les tables avec pandas pour étudier les produits les plus rachetés, les horaires de commande et la taille des paniers. Un premier modèle de régression logistique propose des produits à mettre en promotion.",
   "role": "Nettoyage des données, analyses du réachat, des horaires de commande et de la taille des paniers, graphiques et première régression logistique. Mes coéquipiers ont travaillé sur d'autres analyses, des modèles et le tableau de bord.",
   "features": [
     "Suppression des doublons et contrôle des heures et des jours",
@@ -668,7 +669,7 @@ from jsonb_populate_record(null::public.projects, $json${
     "Croiser plusieurs tables pour répondre à des questions métier",
     "Vérifier qu'une cible n'est pas déduite des variables d'entrée"
   ],
-  "results": "Panier moyen d'environ 10 produits (médiane : 8). Le premier modèle n'est pas exploitable : sa cible est calculée à partir d'une de ses variables d'entrée.",
+  "results": "Sur 1 357 539 commandes, le panier moyen est de 10,09 produits, la médiane de 8 et le plus grand panier de 127. Le premier modèle n'est pas exploitable : sa cible est calculée à partir d'une de ses variables d'entrée.",
   "team": "Trio",
   "status": "Projet scolaire",
   "image": "/projects/nextbuy-paniers.svg",
@@ -716,7 +717,7 @@ from jsonb_populate_record(null::public.projects, $json${
   "short_description": "Outil en ligne de commande qui analyse un livre du Project Gutenberg : richesse du vocabulaire, résumé extractif, noms propres et livres proches.",
   "context": "Projet de traitement du langage réalisé en première année à Epitech.",
   "problem": "Tirer des informations d'un texte long : vocabulaire, phrases importantes, personnages et proximité avec d'autres œuvres.",
-  "solution": "Téléchargement et découpage du texte avec NLTK, puis calculs de fréquences, étiquetage grammatical et similarité cosinus.",
+  "solution": "Deux scripts. Le premier télécharge un livre du Project Gutenberg, retire les mentions légales, découpe le texte avec NLTK et filtre la ponctuation et les mots vides. Le second calcule la diversité lexicale, construit un résumé à partir des phrases contenant les mots les plus fréquents, repère les noms propres par étiquetage grammatical, compare les livres par similarité cosinus et peut tout réunir dans une fiche JSON.",
   "role": "Écriture des scripts Python de ma branche : préparation du texte, analyses et interface en ligne de commande.",
   "features": [
     "Téléchargement et nettoyage du texte",
@@ -742,8 +743,8 @@ from jsonb_populate_record(null::public.projects, $json${
   "what_i_learned": [
     "Les bases du traitement du langage : découpage, mots vides, fréquences et similarité"
   ],
-  "results": "Les mesures lexicales fonctionnent ; le résumé et le repérage des noms restent rudimentaires, car ils reposent sur des règles simples.",
-  "team": null,
+  "results": "Sur Alice au pays des merveilles, l'outil analyse 12 085 mots hors mots vides, dont 2 601 différents. Les mesures lexicales fonctionnent ; le résumé et le repérage des noms restent rudimentaires, car ils reposent sur des règles simples.",
+  "team": "Binôme",
   "status": "Projet scolaire",
   "image": "/projects/bookworm-mots.svg",
   "image_alt": "Dix mots les plus fréquents d’Alice au pays des merveilles : said et Alice dominent",
@@ -753,68 +754,6 @@ from jsonb_populate_record(null::public.projects, $json${
   "demo_url": null,
   "featured": false,
   "display_order": 10
-}$json$::jsonb)
-on conflict (id) do update set
-  title = excluded.title,
-  category = excluded.category,
-  short_description = excluded.short_description,
-  context = excluded.context,
-  problem = excluded.problem,
-  solution = excluded.solution,
-  role = excluded.role,
-  features = excluded.features,
-  architecture = excluded.architecture,
-  technologies = excluded.technologies,
-  challenges = excluded.challenges,
-  what_i_learned = excluded.what_i_learned,
-  results = excluded.results,
-  team = excluded.team,
-  status = excluded.status,
-  image = excluded.image,
-  image_alt = excluded.image_alt,
-  highlight_value = excluded.highlight_value,
-  highlight_label = excluded.highlight_label,
-  github_url = excluded.github_url,
-  demo_url = excluded.demo_url,
-  featured = excluded.featured,
-  display_order = excluded.display_order,
-  stack = null;
-
--- AI Customer Support Bot
-insert into public.projects (id, title, category, short_description, context, problem, solution, role, features, architecture, technologies, challenges, what_i_learned, results, team, status, image, image_alt, highlight_value, highlight_label, github_url, demo_url, featured, display_order)
-select id, title, category, short_description, context, problem, solution, role, features, architecture, technologies, challenges, what_i_learned, results, team, status, image, image_alt, highlight_value, highlight_label, github_url, demo_url, featured, display_order
-from jsonb_populate_record(null::public.projects, $json${
-  "id": "d78e5488-5641-4343-b99a-69bc304308f3",
-  "title": "AI Customer Support Bot",
-  "category": "IA & Data",
-  "short_description": "Chatbot contextuel utilisant l'API Claude pour orienter le support client.",
-  "context": null,
-  "problem": null,
-  "solution": "Mise en place d'un pipeline RAG avec vector database pour interroger la documentation interne.",
-  "role": "Conception de l'architecture backend et intégration de l'API LLM.",
-  "features": [],
-  "architecture": [],
-  "technologies": [
-    "Python",
-    "FastAPI",
-    "Claude API",
-    "React"
-  ],
-  "challenges": "Réduction des hallucinations et contrôle de la latence de réponse.",
-  "what_i_learned": [
-    "Techniques avancées d'ingénierie de prompt et embeddings"
-  ],
-  "results": null,
-  "team": null,
-  "status": "Terminé",
-  "image": null,
-  "image_alt": null,
-  "highlight_value": "RAG",
-  "highlight_label": "sur documentation interne",
-  "github_url": null,
-  "demo_url": null,
-  "featured": false,
-  "display_order": 11
 }$json$::jsonb)
 on conflict (id) do update set
   title = excluded.title,
@@ -852,7 +791,7 @@ from jsonb_populate_record(null::public.projects, $json${
   "short_description": "Jeu de survie en Java avec LibGDX : au volant d'une voiture, éviter les obstacles et affronter des zombies sur une route de plus en plus difficile.",
   "context": "Projet de programmation orientée objet réalisé en trio à Epitech.",
   "problem": "Structurer un jeu en temps réel avec des classes claires pour les armes, les ennemis, les systèmes et les écrans.",
-  "solution": "Une architecture objet sous LibGDX, avec des écrans distincts et des systèmes dédiés à l'apparition des ennemis, à la difficulté et au score.",
+  "solution": "Le jeu repose sur LibGDX : un écran distinct pour le menu, la partie et la pause, des classes pour le joueur, les armes, les trois types de zombies et les obstacles, et des systèmes dédiés à l'apparition des ennemis, à la difficulté et au score. Ma classe Road dessine par le code la route à trois voies et le décor urbain, dont la vitesse suit la difficulté.",
   "role": "Route défilante et décor urbain, menu principal et écran de pause. J'ai aussi écrit une classe d'écran de fin, remplacée dans la version actuelle par celui de mes coéquipiers.",
   "features": [
     "Trois armes, dont un lance-roquettes aux munitions limitées",
@@ -877,7 +816,7 @@ from jsonb_populate_record(null::public.projects, $json${
     "Dessiner un décor animé par le code",
     "Se répartir les classes d'un projet à trois"
   ],
-  "results": null,
+  "results": "Le jeu se lance et se joue de bout en bout : menu, partie à difficulté croissante, pause et écran de fin avec le score et le temps de survie.",
   "team": "Trio",
   "status": "Projet scolaire",
   "image": "/projects/dead-road.png",
@@ -887,7 +826,7 @@ from jsonb_populate_record(null::public.projects, $json${
   "github_url": "https://github.com/NdiemeWade/dead-road",
   "demo_url": null,
   "featured": false,
-  "display_order": 12
+  "display_order": 11
 }$json$::jsonb)
 on conflict (id) do update set
   title = excluded.title,
@@ -915,6 +854,7 @@ on conflict (id) do update set
   display_order = excluded.display_order,
   stack = null;
 
+delete from public.projects where id = 'd78e5488-5641-4343-b99a-69bc304308f3';
 commit;
 
 -- Fichier généré par scripts/generate-projects-sql.mjs : ne pas modifier à la main.
@@ -1079,7 +1019,9 @@ update public.experiences as e set
   apercu = new.apercu,
   responsabilites = new.responsabilites,
   realisations_cles = new.realisations_cles,
-  technologies = new.technologies
+  technologies = new.technologies,
+  period = new.period,
+  certificate_url = new.certificate_url
 from jsonb_populate_record(null::public.experiences, $json${
   "id": "bf2ace8f-c670-49fb-af82-a8aea7aabd28",
   "github_url": "https://github.com/NdiemeWade/gestion-consignation",
@@ -1123,7 +1065,9 @@ from jsonb_populate_record(null::public.experiences, $json${
     "Postman",
     "Github",
     "SQL"
-  ]
+  ],
+  "period": "16 juin – 15 juillet 2026",
+  "certificate_url": "/documents/attestation-stage.jpg"
 }$json$::jsonb) as new
 where e.id = new.id;
 update public.experiences as e set
@@ -1132,25 +1076,51 @@ update public.experiences as e set
   apercu = new.apercu,
   responsabilites = new.responsabilites,
   ce_que_j_ai_appris = new.ce_que_j_ai_appris,
-  period = new.period
+  period = new.period,
+  company = new.company,
+  publications = new.publications
 from jsonb_populate_record(null::public.experiences, $json${
   "id": "c1913f8d-1ed9-4081-ac56-b2a84d184bb6",
   "display_order": 6,
   "location": "Cotonou, Bénin",
-  "apercu": "Learning expedition à Cotonou : une immersion dans l’écosystème numérique béninois, dans un environnement international et multiculturel. Ce voyage d’études m’a permis de découvrir des écosystèmes technologiques africains, d’échanger avec des professionnels et des entrepreneurs du secteur et d’observer les infrastructures numériques locales.\n\nJ’en retiens qu’une solution numérique doit partir des besoins et des contraintes du terrain, et que les rencontres comptent autant que la technique pour faire avancer un projet.",
+  "apercu": "Lors de la Learning Expedition au Bénin avec Epitech Afrique, j’ai pris la parole aux côtés d’une autre étudiante pour partager notre vision de l’avenir de la tech dans le pays : une véritable opportunité de développement, d’innovation et d’emploi pour la jeunesse, avec des défis à relever en matière d’infrastructures et de connectivité.\n\nCette expérience a été bien plus qu’un voyage : elle m’a permis de découvrir une autre réalité de la tech, de casser certains préjugés et de rencontrer des personnes inspirantes. Originaire du Sénégal, pays de la teranga, j’y ai surtout retrouvé la place essentielle de l’humain : prendre le temps, écouter vraiment, créer des échanges sincères.",
   "responsabilites": [
+    "Prise de parole sur l’avenir de la tech au Bénin, aux côtés d’une autre étudiante",
     "Immersion au cœur des hubs technologiques",
     "Rencontres avec des professionnels et entrepreneurs du secteur tech",
     "Étude de cas sur la transformation numérique",
     "Observation des infrastructures numériques locales"
   ],
   "ce_que_j_ai_appris": [
-    "L'importance de l'adaptation des solutions logicielles aux contextes locaux",
-    "La force du networking international",
-    "S’adapter à un environnement international et multiculturel",
-    "Regarder un besoin dans son contexte avant de proposer une solution"
+    "L’avenir de la tech en Afrique se construira avec les talents locaux, leur engagement et leur détermination",
+    "Dans la tech comme dans les études ou le travail, tout tourne autour de l’humain",
+    "L’importance d’adapter les solutions logicielles aux contextes locaux",
+    "La force du réseau international"
   ],
-  "period": "Février 2024"
+  "period": "Février 2026",
+  "company": "Epitech Afrique · Learning Expedition",
+  "publications": [
+    {
+      "title": "Ma prise de parole sur l’avenir de la tech au Bénin (avril 2026)",
+      "url": "https://lnkd.in/p/e6a3H5q4"
+    },
+    {
+      "title": "Retour sur la Learning Expedition (avril 2026)",
+      "url": "https://lnkd.in/p/enQhZX4u"
+    },
+    {
+      "title": "La place de l’humain (avril 2026)",
+      "url": "https://lnkd.in/p/exAc_Ziq"
+    },
+    {
+      "title": "Publication du 20 avril 2026 (1)",
+      "url": "https://lnkd.in/p/ejx2u3-v"
+    },
+    {
+      "title": "Publication du 20 avril 2026 (2)",
+      "url": "https://lnkd.in/p/eDEGkuBR"
+    }
+  ]
 }$json$::jsonb) as new
 where e.id = new.id;
 update public.experiences as e set
@@ -1180,12 +1150,15 @@ update public.experiences as e set
   period = new.period,
   apercu = new.apercu,
   responsabilites = new.responsabilites,
-  technologies = new.technologies
+  technologies = new.technologies,
+  ce_que_j_ai_appris = new.ce_que_j_ai_appris,
+  publications = new.publications
 from jsonb_populate_record(null::public.experiences, $json${
   "id": "8b3d4c5e-3f6a-4b7c-9d8e-0f1a2b3c4d01",
   "period": "Janvier 2026",
-  "apercu": "Avec mon équipe de quatre, j’ai remporté ce hackathon grâce à Hortus, un projet qui s’appuie sur la donnée pour aider à végétaliser les villes face au changement climatique.",
+  "apercu": "Hackathon « Data & Climat » organisé à Epitech Nancy avec Les Shifters. L’enjeu : rendre visibles, compréhensibles et comparables les actions environnementales menées par les communes.\n\nAvec mon équipe de quatre, j’ai remporté ce hackathon grâce à Hortus, notre projet qui s’appuie sur la donnée pour aider à végétaliser les villes face au changement climatique.",
   "responsabilites": [
+    "Concevoir une plateforme web pour les citoyens en quelques jours",
     "Problèmes visés : îlots de chaleur urbains, artificialisation des sols et pollution de l’air",
     "Solution pensée pour les associations, les urbanistes et les collectivités locales",
     "Stratégie de données de l’équipe : Géoportail, OpenStreetMap, Corine Land Cover, INSEE et data.gouv",
@@ -1196,6 +1169,17 @@ from jsonb_populate_record(null::public.experiences, $json${
     "HTML",
     "CSS",
     "JavaScript"
+  ],
+  "ce_que_j_ai_appris": [
+    "Récupérer et exploiter des données au service d’un projet à impact",
+    "Concevoir une interface claire, sobre et accessible",
+    "Avancer vite en équipe et présenter une solution à un jury"
+  ],
+  "publications": [
+    {
+      "title": "Le hackathon raconté par Epitech Nancy (janvier 2026)",
+      "url": "https://lnkd.in/p/enzSakYG"
+    }
   ]
 }$json$::jsonb) as new
 where e.id = new.id;
@@ -1203,10 +1187,11 @@ update public.experiences as e set
   apercu = new.apercu,
   responsabilites = new.responsabilites,
   ce_que_j_ai_appris = new.ce_que_j_ai_appris,
-  technologies = new.technologies
+  technologies = new.technologies,
+  publications = new.publications
 from jsonb_populate_record(null::public.experiences, $json${
   "id": "8b3d4c5e-3f6a-4b7c-9d8e-0f1a2b3c4d02",
-  "apercu": "Membre d’Elles Bougent, je m’engage pour la promotion des femmes dans les métiers de la Tech. Cet engagement part d’une conviction : il est plus facile de se projeter dans un métier quand on voit des femmes qui l’exercent ou qui s’y préparent.\n\nÉtudiante en informatique et tournée vers l’IA et la data, je veux contribuer à rendre ces parcours visibles et montrer aux jeunes filles qu’elles y ont toute leur place.",
+  "apercu": "Membre d’Elles Bougent, je m’engage pour la mixité dans les métiers scientifiques et technologiques. Ma conviction : la tech n’a pas de genre, et plus ses équipes seront diverses, plus les solutions qu’elles créent seront pertinentes et inclusives.\n\nÉtudiante en informatique tournée vers l’IA et la data, je veux rendre ces parcours visibles : il est plus facile de se projeter dans un métier quand on voit des femmes qui l’exercent ou qui s’y préparent. Si mon témoignage donne à une jeune fille l’envie de se dire « pourquoi pas moi ? », cet engagement aura tout son sens.",
   "responsabilites": [
     "Promouvoir la place des femmes dans les métiers de la Tech",
     "Faire connaître les filières et les métiers du numérique",
@@ -1220,6 +1205,12 @@ from jsonb_populate_record(null::public.experiences, $json${
     "Engagement associatif",
     "Communication",
     "Mixité dans la Tech"
+  ],
+  "publications": [
+    {
+      "title": "Vidéo pour la Journée internationale des droits des femmes (avril 2026)",
+      "url": "https://lnkd.in/p/etc9sRVG"
+    }
   ]
 }$json$::jsonb) as new
 where e.id = new.id;
@@ -1228,14 +1219,18 @@ update public.experiences as e set
   apercu = new.apercu,
   responsabilites = new.responsabilites,
   ce_que_j_ai_appris = new.ce_que_j_ai_appris,
-  technologies = new.technologies
+  technologies = new.technologies,
+  period = new.period,
+  company = new.company,
+  publications = new.publications
 from jsonb_populate_record(null::public.experiences, $json${
   "id": "8b3d4c5e-3f6a-4b7c-9d8e-0f1a2b3c4d03",
   "display_order": 5,
-  "apercu": "J’ai participé à des interviews autour des femmes dans la Tech, faites d’échanges et de témoignages. L’occasion de prendre la parole sur la place des femmes dans ces métiers, à partir de mon propre parcours d’étudiante en informatique.\n\nTémoigner demande d’être claire et sincère : il faut rendre un parcours compréhensible à des personnes qui ne connaissent pas forcément la Tech, et leur donner envie de s’y intéresser.",
+  "apercu": "À l’occasion de la Journée internationale des droits des femmes, j’ai participé à une vidéo avec d’autres étudiantes d’Epitech Nancy pour partager notre expérience dans la tech. Nos parcours et nos motivations sont différents, mais nous avons un point commun : la passion de créer, d’innover et de résoudre des problèmes.\n\nPrendre la parole comptait pour moi, car la tech n’a pas de genre : plus il y aura de diversité dans ce domaine, plus les solutions que nous créons seront pertinentes et inclusives. Et si ce témoignage donne à une jeune fille l’envie de se dire « pourquoi pas moi ? », il aura tout son sens.",
   "responsabilites": [
-    "Participation à des échanges sur la place des femmes dans la Tech",
-    "Témoignage à partir de mon parcours d’étudiante en informatique"
+    "Participation à une vidéo avec d’autres étudiantes d’Epitech Nancy",
+    "Témoignage sur mon parcours et mes motivations dans la tech",
+    "Message adressé aux jeunes filles qui hésitent à se lancer"
   ],
   "ce_que_j_ai_appris": [
     "Prendre la parole de façon claire et sincère",
@@ -1245,6 +1240,14 @@ from jsonb_populate_record(null::public.experiences, $json${
     "Prise de parole",
     "Témoignage",
     "Communication"
+  ],
+  "period": "Mars 2026",
+  "company": "Epitech Nancy · Elles Bougent",
+  "publications": [
+    {
+      "title": "Vidéo pour la Journée internationale des droits des femmes (avril 2026)",
+      "url": "https://lnkd.in/p/etc9sRVG"
+    }
   ]
 }$json$::jsonb) as new
 where e.id = new.id;

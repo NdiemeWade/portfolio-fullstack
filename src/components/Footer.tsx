@@ -5,7 +5,7 @@ const linkClass = 'transition hover:text-rose'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-white py-10">
+    <footer className="border-t border-line bg-surface py-10">
       <div className="container-page flex flex-col gap-6 text-sm text-muted md:flex-row md:items-center md:justify-between">
         <p>© {new Date().getFullYear()} {SITE.name}. Tous droits réservés.</p>
 

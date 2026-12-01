@@ -11,13 +11,19 @@ export const metadata: Metadata = {
     'Portfolio de Ndiémé Wade, étudiante en 2e année à Epitech Nancy : projets d’IA, de data et de développement. Recherche un stage de 4 mois à partir d’avril 2027, avec alternance possible en septembre 2027. Mobilité en France et au Luxembourg.',
 }
 
+// Exécuté avant l'affichage pour éviter un éclair clair en mode sombre.
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}})()`
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
   return (
-    <html lang="fr" data-scroll-behavior="smooth">
+    <html lang="fr" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="antialiased">
         <Navbar />
         {children}

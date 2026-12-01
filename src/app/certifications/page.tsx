@@ -31,14 +31,14 @@ export default async function CertificationsPage() {
     .order('created_at', { ascending: false });
 
   return (
-    <main className="bg-[#FAF7F8] min-h-screen pt-28 pb-16 px-4 sm:px-8 text-[#2C1820]">
+    <main className="bg-paper min-h-screen pt-28 pb-16 px-4 sm:px-8 text-ink">
       <div className="max-w-4xl mx-auto space-y-10">
         
         {/* BOUTON RETOUR À L'ACCUEIL */}
         <div>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#BE185D] border border-[#F472B6]/30 rounded-xl px-4 py-2 bg-white hover:bg-[#FCE7F3]/40 transition-colors shadow-2xs"
+            className="inline-flex items-center gap-2 text-xs font-mono font-bold text-rose border border-line rounded-xl px-4 py-2 bg-surface hover:bg-rose-soft/40 transition-colors shadow-2xs"
           >
             ← Retour à l’accueil
           </Link>
@@ -46,39 +46,39 @@ export default async function CertificationsPage() {
 
         {/* EN-TÊTE DE LA PAGE */}
         <div className="text-center space-y-3">
-          <span className="uppercase text-[10px] tracking-widest font-mono font-bold px-3 py-1 rounded-full bg-[#FCE7F3] text-[#BE185D] border border-[#F472B6]/30">
+          <span className="uppercase text-[10px] tracking-widest font-mono font-bold px-3 py-1 rounded-full bg-rose-soft text-rose border border-line">
             Reconnaissances & Distinctions
           </span>
-          <h1 className="text-4xl sm:text-5xl font-serif font-bold text-[#2C1820]">
-            Certifications<span className="text-[#EC4899]">.</span>
+          <h1 className="text-4xl sm:text-5xl font-serif font-bold text-ink">
+            Certifications<span className="text-rose-bright">.</span>
           </h1>
-          <p className="text-sm font-light text-[#5C404E] max-w-xl mx-auto">
+          <p className="text-sm font-light text-muted max-w-xl mx-auto">
             Mes accréditations, certifications académiques et spécialisations suivies auprès d’organismes internationaux (Google, universités, plateformes professionnelles).
           </p>
         </div>
 
         {/* CONTENU : ERREUR, LISTE VIDE OU TUILES */}
         {error ? (
-          <div className="text-center py-12 text-sm text-[#BE185D]">
+          <div className="text-center py-12 text-sm text-rose">
             Erreur lors du chargement des certifications.
           </div>
         ) : !certificationsList || certificationsList.length === 0 ? (
           /* ÉTAT VIDE : QUAND AUCUNE CERTIFICATION N'EST DANS SUPABASE */
-          <div className="bg-white p-10 rounded-2xl border border-[#F472B6]/30 shadow-2xs text-center space-y-4 max-w-lg mx-auto">
+          <div className="bg-surface p-10 rounded-2xl border border-line shadow-2xs text-center space-y-4 max-w-lg mx-auto">
             <div className="text-4xl">📜</div>
-            <h3 className="text-lg font-serif font-bold text-[#2C1820]">
+            <h3 className="text-lg font-serif font-bold text-ink">
               Aucune certification pour le moment
             </h3>
-            <p className="text-xs font-light text-[#5C404E] leading-relaxed">
+            <p className="text-xs font-light text-muted leading-relaxed">
               Mes certifications et parcours de spécialisation sont actuellement en cours de préparation ou de validation. Elles s’afficheront ici dès leur obtention.
             </p>
-            <span className="inline-block text-[11px] font-mono font-semibold text-[#8C5873] bg-[#FAF7F8] px-3 py-1.5 rounded-xl border border-[#F472B6]/20">
+            <span className="inline-block text-[11px] font-mono font-semibold text-muted bg-paper px-3 py-1.5 rounded-xl border border-line">
               ⏳ Prochaines accréditations à venir
             </span>
           </div>
         ) : (
           /* TIMELINE DE CERTIFICATIONS (AFFICHÉE AUTOMATIQUEMENT DÈS AJOUT DANS SUPABASE) */
-          <div className="relative border-l-2 border-[#F472B6]/40 ml-4 sm:ml-32 space-y-12 py-4">
+          <div className="relative border-l-2 border-line ml-4 sm:ml-32 space-y-12 py-4">
             {certificationsList.map((item: Record<string, string>, index: number) => {
               const title = item.title;
               const issuer = item.issuer;
@@ -101,29 +101,29 @@ export default async function CertificationsPage() {
                 <div key={item.id || index} className="relative pl-8 sm:pl-10 group">
                   
                   {/* Point Timeline */}
-                  <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#FAF7F8] border-2 border-[#BE185D] group-hover:bg-[#BE185D] group-hover:scale-125 transition-all duration-200" />
+                  <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-paper border-2 border-[#BE185D] group-hover:bg-[#BE185D] group-hover:scale-125 transition-all duration-200" />
 
                   {/* Date */}
-                  <div className="sm:absolute sm:-left-36 sm:top-1 text-xs font-mono font-bold text-[#BE185D] mb-1 sm:mb-0 sm:w-28 sm:text-right">
+                  <div className="sm:absolute sm:-left-36 sm:top-1 text-xs font-mono font-bold text-rose mb-1 sm:mb-0 sm:w-28 sm:text-right">
                     {issueDate}
                   </div>
 
                   {/* Carte d'information */}
-                  <div className="bg-white p-6 rounded-2xl border border-[#F472B6]/30 shadow-2xs space-y-4 transition-all group-hover:shadow-md">
+                  <div className="bg-surface p-6 rounded-2xl border border-line shadow-2xs space-y-4 transition-all group-hover:shadow-md">
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                        <h2 className="text-xl font-serif font-bold text-[#2C1820]">
+                        <h2 className="text-xl font-serif font-bold text-ink">
                           {title}
                         </h2>
                         {expirationDate && (
-                          <span className="text-[10px] font-mono text-[#8C5873] bg-[#FAF7F8] px-2.5 py-1 rounded-md border border-[#F472B6]/20">
+                          <span className="text-[10px] font-mono text-muted bg-paper px-2.5 py-1 rounded-md border border-line">
                             Validité : {expirationDate}
                           </span>
                         )}
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#8C5873]">
-                        <span className="font-semibold text-[#5C404E]">🏛️ {issuer}</span>
+                      <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-muted">
+                        <span className="font-semibold text-muted">🏛️ {issuer}</span>
                         {credentialId && (
                           <>
                             <span>·</span>
@@ -134,7 +134,7 @@ export default async function CertificationsPage() {
                     </div>
 
                     {description && (
-                      <p className="text-sm text-[#5C404E] font-light leading-relaxed whitespace-pre-line line-clamp-2">
+                      <p className="text-sm text-muted font-light leading-relaxed whitespace-pre-line line-clamp-2">
                         {description}
                       </p>
                     )}
@@ -145,7 +145,7 @@ export default async function CertificationsPage() {
                         {skills.map((skill: string, idx: number) => (
                           <span
                             key={idx}
-                            className="bg-[#FCE7F3]/60 text-[#BE185D] border border-[#F472B6]/30 text-[11px] font-mono px-2.5 py-1 rounded-md"
+                            className="bg-rose-soft/60 text-rose border border-line text-[11px] font-mono px-2.5 py-1 rounded-md"
                           >
                             {skill}
                           </span>
@@ -154,19 +154,19 @@ export default async function CertificationsPage() {
                     )}
 
                     {/* BOUTONS D'ACTION */}
-                    <div className="pt-3 border-t border-[#F472B6]/10 flex flex-wrap items-center justify-between gap-3">
+                    <div className="pt-3 border-t border-line flex flex-wrap items-center justify-between gap-3">
                       <div>
                         {hasValidLink ? (
                           <a
                             href={activeUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#BE185D] bg-[#FCE7F3]/50 hover:bg-[#FCE7F3] px-3.5 py-2 rounded-xl border border-[#F472B6]/30 transition-all shadow-2xs"
+                            className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-rose bg-rose-soft/50 hover:bg-rose-soft px-3.5 py-2 rounded-xl border border-line transition-all shadow-2xs"
                           >
                             📄 Voir la certification ↗
                           </a>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[#8C5873] bg-[#FAF7F8] px-3 py-1.5 rounded-xl border border-[#F472B6]/20">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-muted bg-paper px-3 py-1.5 rounded-xl border border-line">
                             ⏳ Certification à venir
                           </span>
                         )}
@@ -174,7 +174,7 @@ export default async function CertificationsPage() {
 
                       <Link
                         href={`/certifications/${item.id}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#BE185D] hover:text-[#EC4899] bg-[#FCE7F3]/40 hover:bg-[#FCE7F3] px-3.5 py-2 rounded-xl border border-[#F472B6]/30 transition-all shadow-2xs"
+                        className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-rose hover:text-rose-bright bg-rose-soft/40 hover:bg-rose-soft px-3.5 py-2 rounded-xl border border-line transition-all shadow-2xs"
                       >
                         Voir les détails <span className="text-sm">→</span>
                       </Link>

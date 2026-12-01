@@ -1,6 +1,7 @@
 export const revalidate = 0;
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { getExperience } from '@/lib/experiences';
 import { experienceLabel } from '@/lib/experience-labels';
@@ -46,14 +47,14 @@ export default async function ExperienceDetailPage({
   const technologies = toArray(exp.technologies);
 
   return (
-    <div className="min-h-screen bg-[#FAF8FC] text-gray-800 pt-16 pb-20">
+    <div className="min-h-screen bg-paper text-ink pt-16 pb-20">
       {/* En-tête de la page de détail */}
-      <div className="border-b border-purple-200/50 bg-[#FAF8FC] py-12 px-4 sm:px-8">
+      <div className="border-b border-line bg-paper py-12 px-4 sm:px-8">
         <div className="max-w-6xl mx-auto space-y-6">
           <div>
             <Link
               href="/experiences"
-              className="inline-flex items-center gap-2 text-xs font-mono font-bold text-pink-600 border border-purple-200 rounded-xl px-4 py-2 bg-white hover:bg-pink-50 transition-all shadow-sm"
+              className="inline-flex items-center gap-2 text-xs font-mono font-bold text-rose border border-line rounded-xl px-4 py-2 bg-surface hover:bg-rose-soft transition-all shadow-sm"
             >
               ← Retour aux expériences
             </Link>
@@ -61,24 +62,24 @@ export default async function ExperienceDetailPage({
 
           <div className="space-y-3">
             {type && (
-              <span className="inline-block uppercase text-[10px] tracking-widest font-mono font-bold px-3 py-1 rounded-full bg-pink-100 text-pink-700 border border-pink-200">
+              <span className="inline-block uppercase text-[10px] tracking-widest font-mono font-bold px-3 py-1 rounded-full bg-rose-soft text-rose border border-line">
                 {experienceLabel(type)}
               </span>
             )}
 
-            <h1 className="text-4xl sm:text-5xl font-serif font-bold text-gray-900 tracking-tight">
+            <h1 className="text-4xl sm:text-5xl font-serif font-bold text-ink tracking-tight">
               {title}
             </h1>
 
-            <p className="text-xl font-serif text-purple-900">
+            <p className="text-xl font-serif text-ink">
               {company}
             </p>
 
             {(location || period) && (
-              <p className="text-xs font-mono text-gray-500 flex items-center gap-2 pt-1">
+              <p className="text-xs font-mono text-muted flex items-center gap-2 pt-1">
                 {location && <span>📍 {location}</span>}
                 {location && period && <span>•</span>}
-                {period && <span className="text-pink-600 font-bold">{period}</span>}
+                {period && <span className="text-rose font-bold">{period}</span>}
               </p>
             )}
           </div>
@@ -93,9 +94,9 @@ export default async function ExperienceDetailPage({
           <div className="lg:col-span-2 space-y-12">
             {apercu && (
               <div className="space-y-4">
-                <h2 className="text-2xl font-serif text-gray-900 font-bold">Aperçu</h2>
-                <div className="w-full h-px bg-purple-200/60" />
-                <p className="text-base text-gray-700 font-light leading-relaxed whitespace-pre-line font-mono">
+                <h2 className="text-2xl font-serif text-ink font-bold">Aperçu</h2>
+                <div className="w-full h-px bg-line" />
+                <p className="text-base text-muted font-light leading-relaxed whitespace-pre-line font-mono">
                   {apercu}
                 </p>
               </div>
@@ -103,18 +104,18 @@ export default async function ExperienceDetailPage({
 
             {responsabilites.length > 0 && (
               <div className="space-y-6">
-                <h2 className="text-2xl font-serif text-gray-900 font-bold">
+                <h2 className="text-2xl font-serif text-ink font-bold">
                   {isInternship
                     ? 'Responsabilités'
                     : type.toUpperCase() === 'HACKATHON'
                       ? 'Le projet'
                       : 'En pratique'}
                 </h2>
-                <div className="w-full h-px bg-purple-200/60" />
+                <div className="w-full h-px bg-line" />
                 <ul className="space-y-4">
                   {responsabilites.map((item: string, idx: number) => (
-                    <li key={idx} className="flex items-start gap-3 text-sm sm:text-base text-gray-700 font-light font-mono">
-                      <span className="text-pink-600 font-bold mt-0.5">→</span>
+                    <li key={idx} className="flex items-start gap-3 text-sm sm:text-base text-muted font-light font-mono">
+                      <span className="text-rose font-bold mt-0.5">→</span>
                       <span className="leading-relaxed">{item}</span>
                     </li>
                   ))}
@@ -124,13 +125,13 @@ export default async function ExperienceDetailPage({
 
             {realisationsCles.length > 0 && (
               <div className="space-y-6">
-                <h2 className="text-2xl font-serif text-gray-900 font-bold">Réalisations clés</h2>
-                <div className="w-full h-px bg-purple-200/60" />
+                <h2 className="text-2xl font-serif text-ink font-bold">Réalisations clés</h2>
+                <div className="w-full h-px bg-line" />
                 <div className="space-y-4">
                   {realisationsCles.map((item: string, idx: number) => (
                     <div
                       key={idx}
-                      className="p-5 bg-white rounded-2xl border-l-4 border-l-pink-500 border border-purple-100 shadow-sm text-sm sm:text-base text-gray-800 font-light font-mono"
+                      className="p-5 bg-surface rounded-2xl border-l-4 border-l-pink-500 border border-line shadow-sm text-sm sm:text-base text-ink font-light font-mono"
                     >
                       {item}
                     </div>
@@ -141,8 +142,8 @@ export default async function ExperienceDetailPage({
 
             {exp.publications && exp.publications.length > 0 && (
               <div className="space-y-6">
-                <h2 className="text-2xl font-serif text-gray-900 font-bold">Publications</h2>
-                <div className="w-full h-px bg-purple-200/60" />
+                <h2 className="text-2xl font-serif text-ink font-bold">Publications</h2>
+                <div className="w-full h-px bg-line" />
                 <ul className="space-y-3">
                   {exp.publications.map((publication) => (
                     <li key={publication.url}>
@@ -163,12 +164,12 @@ export default async function ExperienceDetailPage({
 
             {ceQueJaiAppris.length > 0 && (
               <div className="space-y-6">
-                <h2 className="text-2xl font-serif text-gray-900 font-bold">Ce que j’ai appris</h2>
-                <div className="w-full h-px bg-purple-200/60" />
+                <h2 className="text-2xl font-serif text-ink font-bold">Ce que j’ai appris</h2>
+                <div className="w-full h-px bg-line" />
                 <ul className="space-y-4">
                   {ceQueJaiAppris.map((item: string, idx: number) => (
-                    <li key={idx} className="flex items-start gap-3 text-sm sm:text-base text-gray-700 font-light font-mono">
-                      <span className="text-pink-600 text-xs mt-1.5">◆</span>
+                    <li key={idx} className="flex items-start gap-3 text-sm sm:text-base text-muted font-light font-mono">
+                      <span className="text-rose text-xs mt-1.5">◆</span>
                       <span className="leading-relaxed">{item}</span>
                     </li>
                   ))}
@@ -180,15 +181,15 @@ export default async function ExperienceDetailPage({
           {/* Colonne de droite (1/3) */}
           <div className="space-y-8">
             {technologies.length > 0 && (
-              <div className="bg-white p-6 rounded-3xl border border-purple-100 shadow-sm space-y-4">
-                <h3 className="text-xs font-mono tracking-widest text-pink-600 uppercase font-bold">
+              <div className="bg-surface p-6 rounded-3xl border border-line shadow-sm space-y-4">
+                <h3 className="text-xs font-mono tracking-widest text-rose uppercase font-bold">
                   Technologies
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {technologies.map((tech: string, idx: number) => (
                     <span
                       key={idx}
-                      className="bg-pink-50 text-pink-700 border border-pink-100 text-xs font-mono px-3 py-1.5 rounded-lg font-medium"
+                      className="bg-rose-soft text-rose border border-line text-xs font-mono px-3 py-1.5 rounded-lg font-medium"
                     >
                       {tech}
                     </span>
@@ -197,12 +198,43 @@ export default async function ExperienceDetailPage({
               </div>
             )}
 
+            {exp.certificate_url && (
+              <div className="bg-surface p-6 rounded-3xl border border-line shadow-sm space-y-3">
+                <h3 className="text-xs font-mono tracking-widest text-rose uppercase font-bold">
+                  Attestation de stage
+                </h3>
+                <a
+                  href={exp.certificate_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block overflow-hidden rounded-xl border border-line"
+                >
+                  <Image
+                    src={exp.certificate_url}
+                    alt="Attestation de stage délivrée par LAS (Limak-AIBD-Summa)"
+                    width={1600}
+                    height={1176}
+                    unoptimized={exp.certificate_url.startsWith('http')}
+                    className="h-auto w-full"
+                  />
+                </a>
+                <a
+                  href={exp.certificate_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary w-full"
+                >
+                  Voir l’attestation ↗
+                </a>
+              </div>
+            )}
+
             {(exp.github_url || exp.project_id) && (
-              <div className="bg-white p-6 rounded-3xl border border-purple-100 shadow-sm space-y-3">
-                <h3 className="text-xs font-mono tracking-widest text-pink-600 uppercase font-bold">
+              <div className="bg-surface p-6 rounded-3xl border border-line shadow-sm space-y-3">
+                <h3 className="text-xs font-mono tracking-widest text-rose uppercase font-bold">
                   Projet du stage
                 </h3>
-                <p className="text-sm text-gray-700">Gestion de consignation de bagages</p>
+                <p className="text-sm text-muted">Gestion de consignation de bagages</p>
                 {exp.github_url && (
                   <a
                     href={exp.github_url}
@@ -221,37 +253,37 @@ export default async function ExperienceDetailPage({
               </div>
             )}
 
-            <div className="bg-white p-6 rounded-3xl border border-purple-100 shadow-sm space-y-6">
-              <h3 className="text-xs font-mono tracking-widest text-pink-600 uppercase font-bold">
+            <div className="bg-surface p-6 rounded-3xl border border-line shadow-sm space-y-6">
+              <h3 className="text-xs font-mono tracking-widest text-rose uppercase font-bold">
                 Détails
               </h3>
               
               <div className="space-y-5 text-sm font-mono">
                 {company && (
                   <div>
-                    <span className="text-gray-400 block text-xs mb-1">
+                    <span className="text-muted block text-xs mb-1">
                       {isInternship ? 'Entreprise' : 'Organisation'}
                     </span>
-                    <span className="text-gray-900 font-bold text-base font-serif">{company}</span>
+                    <span className="text-ink font-bold text-base font-serif">{company}</span>
                   </div>
                 )}
 
-                <div className="border-t border-purple-50 pt-4">
-                  <span className="text-gray-400 block text-xs mb-1">Type</span>
-                  <span className="text-pink-600 font-medium">{experienceLabel(type)}</span>
+                <div className="border-t border-line pt-4">
+                  <span className="text-muted block text-xs mb-1">Type</span>
+                  <span className="text-rose font-medium">{experienceLabel(type)}</span>
                 </div>
 
                 {location && (
-                  <div className="border-t border-purple-50 pt-4">
-                    <span className="text-gray-400 block text-xs mb-1">Emplacement</span>
-                    <span className="text-gray-900 font-medium">{location}</span>
+                  <div className="border-t border-line pt-4">
+                    <span className="text-muted block text-xs mb-1">Emplacement</span>
+                    <span className="text-ink font-medium">{location}</span>
                   </div>
                 )}
 
                 {period && (
-                  <div className="border-t border-purple-50 pt-4">
-                    <span className="text-gray-400 block text-xs mb-1">Durée</span>
-                    <span className="text-gray-900 font-medium">{period}</span>
+                  <div className="border-t border-line pt-4">
+                    <span className="text-muted block text-xs mb-1">Durée</span>
+                    <span className="text-ink font-medium">{period}</span>
                   </div>
                 )}
               </div>
@@ -260,7 +292,7 @@ export default async function ExperienceDetailPage({
             <div>
               <Link
                 href="/experiences"
-                className="w-full block text-center py-3.5 px-6 rounded-2xl bg-white border border-purple-200 text-gray-800 text-xs font-mono font-bold hover:border-pink-400 hover:text-pink-600 transition-all shadow-sm"
+                className="w-full block text-center py-3.5 px-6 rounded-2xl bg-surface border border-line text-ink text-xs font-mono font-bold hover:border-pink-400 hover:text-rose transition-all shadow-sm"
               >
                 ← Toutes les expériences
               </Link>

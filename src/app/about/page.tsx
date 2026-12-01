@@ -68,11 +68,11 @@ export default async function AboutPage() {
   ]
 
   return (
-    <main className="min-h-screen bg-[#FAF7F8] text-[#2C1820]">
+    <main className="min-h-screen bg-paper text-ink">
       
       {/* SECTION PRINCIPALE / ABOUT HERO */}
       <section className="max-w-6xl mx-auto px-4 sm:px-8 pt-12 pb-20">
-        <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#BE185D] block mb-4">
+        <span className="text-xs font-mono font-bold uppercase tracking-widest text-rose block mb-4">
           A PROPOS DE MOI
         </span>
 
@@ -80,26 +80,26 @@ export default async function AboutPage() {
           
           {/* COLONNE GAUCHE : Bio & Technologies */}
           <div className="lg:col-span-7 space-y-8">
-            <h1 className="text-4xl sm:text-6xl font-serif tracking-tight leading-tight text-[#2C1820]">
+            <h1 className="text-4xl sm:text-6xl font-serif tracking-tight leading-tight text-ink">
               {headlineTitle} <br />
-              <span className="italic text-[#EC4899] font-normal">{headlineSubtitle}</span>
+              <span className="italic text-rose-bright font-normal">{headlineSubtitle}</span>
             </h1>
 
-            <div className="space-y-6 text-[#5C404E] text-base sm:text-lg leading-relaxed font-normal">
+            <div className="space-y-6 text-muted text-base sm:text-lg leading-relaxed font-normal">
               <p>{bioP1}</p>
               <p>{bioP2}</p>
             </div>
 
             {/* CURRENTLY LEARNING */}
             <div className="pt-4 space-y-3">
-              <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#BE185D] block">
+              <span className="text-xs font-mono font-bold uppercase tracking-widest text-rose block">
                 Actuellement en apprentissage
               </span>
               <div className="flex flex-wrap gap-2">
                 {learningList.map((item, i) => (
                   <span
                     key={i}
-                    className="bg-[#FCE7F3]/60 text-[#BE185D] border border-[#F472B6]/30 text-xs font-mono font-medium px-3.5 py-1.5 rounded-xl shadow-sm"
+                    className="bg-rose-soft/60 text-rose border border-line text-xs font-mono font-medium px-3.5 py-1.5 rounded-xl shadow-sm"
                   >
                     {item}
                   </span>
@@ -133,7 +133,7 @@ export default async function AboutPage() {
               </a>
               <Link
                 href="/#contact"
-                className="px-6 py-3 text-xs font-mono font-bold text-[#BE185D] bg-white border border-[#F472B6]/40 hover:border-[#EC4899] rounded-xl shadow-sm transition-all hover:scale-105 active:scale-95"
+                className="px-6 py-3 text-xs font-mono font-bold text-rose bg-surface border border-line hover:border-[#EC4899] rounded-xl shadow-sm transition-all hover:scale-105 active:scale-95"
               >
                 Me contacter
               </Link>
@@ -144,7 +144,7 @@ export default async function AboutPage() {
           <div className="lg:col-span-5 space-y-6">
             
             {/* PHOTO DE PROFIL ARRONDIE */}
-            <div className="relative w-full aspect-[4/4] sm:aspect-[4/3] lg:aspect-[4/4] rounded-3xl overflow-hidden shadow-sm border border-[#F472B6]/30 bg-[#FCE7F3]">
+            <div className="relative w-full aspect-[4/4] sm:aspect-[4/3] lg:aspect-[4/4] rounded-3xl overflow-hidden shadow-sm border border-line bg-rose-soft">
               <Image
                 src={photoUrl}
                 alt="Portrait de Ndiémé Wade"
@@ -155,30 +155,30 @@ export default async function AboutPage() {
             </div>
 
             {/* CARTE DETAILED INFO */}
-            <div className="bg-white rounded-3xl p-6 border border-[#F472B6]/30 shadow-sm space-y-4 font-mono text-xs">
-              <div className="flex justify-between items-center pb-3 border-b border-[#F472B6]/10">
-                <span className="text-[#8C5873]">Localisation</span>
-                <span className="font-sans font-bold text-[#2C1820] text-sm">{location}</span>
+            <div className="bg-surface rounded-3xl p-6 border border-line shadow-sm space-y-4 font-mono text-xs">
+              <div className="flex justify-between items-center pb-3 border-b border-line">
+                <span className="text-muted">Localisation</span>
+                <span className="font-sans font-bold text-ink text-sm">{location}</span>
               </div>
-              <div className="flex justify-between items-center pb-3 border-b border-[#F472B6]/10">
-                <span className="text-[#8C5873]">Email</span>
-                <span className="font-sans font-bold text-[#2C1820] text-sm">{email}</span>
+              <div className="flex justify-between items-center pb-3 border-b border-line">
+                <span className="text-muted">Email</span>
+                <span className="font-sans font-bold text-ink text-sm">{email}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[#8C5873]">Disponibilité</span>
+                <span className="text-muted">Disponibilité</span>
                 <span className="font-sans font-bold text-emerald-600 text-sm">{status}</span>
               </div>
             </div>
 
             {/* CARTE PROFESSIONAL INTERESTS */}
-            <div className="bg-white rounded-3xl p-6 border border-[#F472B6]/30 shadow-sm space-y-4">
-              <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#BE185D] block">
+            <div className="bg-surface rounded-3xl p-6 border border-line shadow-sm space-y-4">
+              <span className="text-xs font-mono font-bold uppercase tracking-widest text-rose block">
                 Centres d’intérêt professionnels
               </span>
               <ul className="space-y-3">
                 {interestsList.map((interest, i) => (
-                  <li key={i} className="flex items-center gap-2.5 text-sm font-semibold text-[#2C1820] pb-2 border-b border-[#F472B6]/10 last:border-0 last:pb-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#EC4899]"></span>
+                  <li key={i} className="flex items-center gap-2.5 text-sm font-semibold text-ink pb-2 border-b border-line last:border-0 last:pb-0">
+                    <span className="w-1.5 h-1.5 rounded-full bg-rose-bright"></span>
                     {interest}
                   </li>
                 ))}
@@ -191,24 +191,24 @@ export default async function AboutPage() {
       </section>
 
       {/* SECTION "HOW I WORK" EN BAS DE PAGE */}
-      <section className="bg-[#FAF4F7] py-20 border-t border-[#F472B6]/20">
+      <section className="bg-paper py-20 border-t border-line">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 space-y-12">
           
-          <h2 className="text-3xl sm:text-4xl font-serif text-center font-bold text-[#2C1820]">
-            Ma façon de travailler<span className="text-[#EC4899]">.</span>
+          <h2 className="text-3xl sm:text-4xl font-serif text-center font-bold text-ink">
+            Ma façon de travailler<span className="text-rose-bright">.</span>
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {howIWorkCards.map((card, i) => (
               <div
                 key={i}
-                className="bg-white rounded-2xl p-6 border border-[#F472B6]/30 shadow-sm space-y-4 hover:shadow-md transition-all hover:scale-105"
+                className="bg-surface rounded-2xl p-6 border border-line shadow-sm space-y-4 hover:shadow-md transition-all hover:scale-105"
               >
                 <div className="text-2xl">{card.icon}</div>
-                <h3 className="text-base font-bold text-[#2C1820]">
+                <h3 className="text-base font-bold text-ink">
                   {card.title}
                 </h3>
-                <p className="text-xs text-[#5C404E] leading-relaxed">
+                <p className="text-xs text-muted leading-relaxed">
                   {card.description}
                 </p>
               </div>

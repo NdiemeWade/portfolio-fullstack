@@ -13,7 +13,7 @@ export default function SkillsSection({ skills }: { skills: Skill[] }) {
       case 'Learning':
         return <span className="text-[11px] font-mono text-amber-600 font-medium">En apprentissage</span>
       default:
-        return <span className="text-[11px] font-mono text-neutral-500 font-medium">{level}</span>
+        return <span className="text-[11px] font-mono text-muted font-medium">{level}</span>
     }
   }
 
@@ -21,18 +21,18 @@ export default function SkillsSection({ skills }: { skills: Skill[] }) {
     <div className="w-full max-w-6xl mx-auto px-4 sm:px-8 py-12">
       {/* En-tête traduit */}
       <div className="mb-12">
-        <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#C86D7D] block mb-2">
+        <span className="text-xs font-mono font-bold uppercase tracking-widest text-rose block mb-2">
           EXPERTISE TECHNIQUE
         </span>
-        <h1 className="text-4xl sm:text-5xl font-serif text-[#2C1820] font-bold tracking-tight mb-4">
-          Compétences<span className="text-[#C86D7D]">.</span>
+        <h1 className="text-4xl sm:text-5xl font-serif text-ink font-bold tracking-tight mb-4">
+          Compétences<span className="text-rose">.</span>
         </h1>
-        <p className="text-sm font-mono text-[#7A5C66] max-w-xl mb-6">
+        <p className="text-sm font-mono text-muted max-w-xl mb-6">
           Un catalogue vivant des technologies que j’utilise, organisées par domaine et niveau de maîtrise.
         </p>
 
         {/* Légende */}
-        <div className="flex items-center gap-6 text-xs font-mono text-[#7A5C66]">
+        <div className="flex items-center gap-6 text-xs font-mono text-muted">
           <span className="inline-flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Avancé
           </span>
@@ -50,11 +50,11 @@ export default function SkillsSection({ skills }: { skills: Skill[] }) {
           const categorySkills = skills.filter((s) => s.category === category)
           return (
             <div key={category} className="space-y-4">
-              <div className="flex items-center justify-between border-b border-[#F0D3CE]/80 pb-2">
-                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#2C1820]">
+              <div className="flex items-center justify-between border-b border-line pb-2">
+                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-ink">
                   {category}
                 </h3>
-                <span className="text-xs font-mono text-[#7A5C66]">
+                <span className="text-xs font-mono text-muted">
                   {categorySkills.length} compétences
                 </span>
               </div>
@@ -63,9 +63,9 @@ export default function SkillsSection({ skills }: { skills: Skill[] }) {
                 {categorySkills.map((skill) => (
                   <div
                     key={skill.id}
-                    className="bg-white rounded-2xl p-4 border border-[#F0D3CE]/70 shadow-2xs hover:shadow-xs transition-shadow flex items-start gap-3.5"
+                    className="bg-surface rounded-2xl p-4 border border-line shadow-2xs hover:shadow-xs transition-shadow flex items-start gap-3.5"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-[#FAF3F0] flex items-center justify-center shrink-0 text-xs font-bold font-mono text-[#7A5C66]">
+                    <div className="w-10 h-10 rounded-xl bg-paper flex items-center justify-center shrink-0 text-xs font-bold font-mono text-muted">
                       {skill.icon_url ? (
                         <img src={skill.icon_url} alt={skill.name} className="w-6 h-6 object-contain" />
                       ) : (
@@ -76,13 +76,13 @@ export default function SkillsSection({ skills }: { skills: Skill[] }) {
                     <div className="flex-1 min-w-0">
                       {/* Le niveau passe à la ligne quand le nom est long. */}
                       <div className="flex flex-wrap items-center justify-between gap-1 mb-1">
-                        <h4 className="text-sm font-semibold text-[#2C1820]">
+                        <h4 className="text-sm font-semibold text-ink">
                           {skill.name}
                         </h4>
                         {getLevelBadge(skill.level)}
                       </div>
                       {skill.description && (
-                        <p className="text-xs text-[#7A5C66] font-light truncate">
+                        <p className="text-xs text-muted font-light truncate">
                           {skill.description}
                         </p>
                       )}

@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Le mode sombre est activé par la classe « dark » posée sur la page. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-paper: #faf4f7;
   --color-blush: #fdf0f5;
@@ -11,6 +14,22 @@
   --color-line: #f4cde0;
   --color-linkedin: #0a66c2;
   --color-violet-brand: #8b5cf6;
+  --color-surface: #ffffff;
+}
+
+/* Mêmes noms de couleurs, valeurs adaptées à un fond sombre. */
+html.dark {
+  color-scheme: dark;
+  --color-paper: #150e13;
+  --color-blush: #1c1219;
+  --color-surface: #241821;
+  --color-ink: #f7ebf1;
+  --color-muted: #cbb3c0;
+  --color-rose: #f472b6;
+  --color-rose-bright: #f472b6;
+  --color-rose-soft: #3d1f30;
+  --color-line: #4a2c3d;
+  --color-violet-brand: #a78bfa;
 }
 
 @layer base {
@@ -54,7 +73,7 @@
   }
 
   .btn-secondary {
-    @apply border border-line bg-white text-ink hover:border-rose-bright hover:text-rose;
+    @apply border border-line bg-surface text-ink hover:border-rose-bright hover:text-rose;
   }
 
   .btn-linkedin {
@@ -62,7 +81,7 @@
   }
 
   .card {
-    @apply rounded-3xl border border-line bg-white shadow-sm;
+    @apply rounded-3xl border border-line bg-surface shadow-sm;
   }
 
   .tag {

@@ -104,7 +104,9 @@ update public.experiences as e set
   apercu = new.apercu,
   responsabilites = new.responsabilites,
   realisations_cles = new.realisations_cles,
-  technologies = new.technologies
+  technologies = new.technologies,
+  period = new.period,
+  certificate_url = new.certificate_url
 from jsonb_populate_record(null::public.experiences, $json${
   "id": "bf2ace8f-c670-49fb-af82-a8aea7aabd28",
   "github_url": "https://github.com/NdiemeWade/gestion-consignation",
@@ -148,7 +150,9 @@ from jsonb_populate_record(null::public.experiences, $json${
     "Postman",
     "Github",
     "SQL"
-  ]
+  ],
+  "period": "16 juin – 15 juillet 2026",
+  "certificate_url": "/documents/attestation-stage.jpg"
 }$json$::jsonb) as new
 where e.id = new.id;
 update public.experiences as e set
@@ -157,25 +161,51 @@ update public.experiences as e set
   apercu = new.apercu,
   responsabilites = new.responsabilites,
   ce_que_j_ai_appris = new.ce_que_j_ai_appris,
-  period = new.period
+  period = new.period,
+  company = new.company,
+  publications = new.publications
 from jsonb_populate_record(null::public.experiences, $json${
   "id": "c1913f8d-1ed9-4081-ac56-b2a84d184bb6",
   "display_order": 6,
   "location": "Cotonou, Bénin",
-  "apercu": "Learning expedition à Cotonou : une immersion dans l’écosystème numérique béninois, dans un environnement international et multiculturel. Ce voyage d’études m’a permis de découvrir des écosystèmes technologiques africains, d’échanger avec des professionnels et des entrepreneurs du secteur et d’observer les infrastructures numériques locales.\n\nJ’en retiens qu’une solution numérique doit partir des besoins et des contraintes du terrain, et que les rencontres comptent autant que la technique pour faire avancer un projet.",
+  "apercu": "Lors de la Learning Expedition au Bénin avec Epitech Afrique, j’ai pris la parole aux côtés d’une autre étudiante pour partager notre vision de l’avenir de la tech dans le pays : une véritable opportunité de développement, d’innovation et d’emploi pour la jeunesse, avec des défis à relever en matière d’infrastructures et de connectivité.\n\nCette expérience a été bien plus qu’un voyage : elle m’a permis de découvrir une autre réalité de la tech, de casser certains préjugés et de rencontrer des personnes inspirantes. Originaire du Sénégal, pays de la teranga, j’y ai surtout retrouvé la place essentielle de l’humain : prendre le temps, écouter vraiment, créer des échanges sincères.",
   "responsabilites": [
+    "Prise de parole sur l’avenir de la tech au Bénin, aux côtés d’une autre étudiante",
     "Immersion au cœur des hubs technologiques",
     "Rencontres avec des professionnels et entrepreneurs du secteur tech",
     "Étude de cas sur la transformation numérique",
     "Observation des infrastructures numériques locales"
   ],
   "ce_que_j_ai_appris": [
-    "L'importance de l'adaptation des solutions logicielles aux contextes locaux",
-    "La force du networking international",
-    "S’adapter à un environnement international et multiculturel",
-    "Regarder un besoin dans son contexte avant de proposer une solution"
+    "L’avenir de la tech en Afrique se construira avec les talents locaux, leur engagement et leur détermination",
+    "Dans la tech comme dans les études ou le travail, tout tourne autour de l’humain",
+    "L’importance d’adapter les solutions logicielles aux contextes locaux",
+    "La force du réseau international"
   ],
-  "period": "Février 2024"
+  "period": "Février 2026",
+  "company": "Epitech Afrique · Learning Expedition",
+  "publications": [
+    {
+      "title": "Ma prise de parole sur l’avenir de la tech au Bénin (avril 2026)",
+      "url": "https://lnkd.in/p/e6a3H5q4"
+    },
+    {
+      "title": "Retour sur la Learning Expedition (avril 2026)",
+      "url": "https://lnkd.in/p/enQhZX4u"
+    },
+    {
+      "title": "La place de l’humain (avril 2026)",
+      "url": "https://lnkd.in/p/exAc_Ziq"
+    },
+    {
+      "title": "Publication du 20 avril 2026 (1)",
+      "url": "https://lnkd.in/p/ejx2u3-v"
+    },
+    {
+      "title": "Publication du 20 avril 2026 (2)",
+      "url": "https://lnkd.in/p/eDEGkuBR"
+    }
+  ]
 }$json$::jsonb) as new
 where e.id = new.id;
 update public.experiences as e set
@@ -205,12 +235,15 @@ update public.experiences as e set
   period = new.period,
   apercu = new.apercu,
   responsabilites = new.responsabilites,
-  technologies = new.technologies
+  technologies = new.technologies,
+  ce_que_j_ai_appris = new.ce_que_j_ai_appris,
+  publications = new.publications
 from jsonb_populate_record(null::public.experiences, $json${
   "id": "8b3d4c5e-3f6a-4b7c-9d8e-0f1a2b3c4d01",
   "period": "Janvier 2026",
-  "apercu": "Avec mon équipe de quatre, j’ai remporté ce hackathon grâce à Hortus, un projet qui s’appuie sur la donnée pour aider à végétaliser les villes face au changement climatique.",
+  "apercu": "Hackathon « Data & Climat » organisé à Epitech Nancy avec Les Shifters. L’enjeu : rendre visibles, compréhensibles et comparables les actions environnementales menées par les communes.\n\nAvec mon équipe de quatre, j’ai remporté ce hackathon grâce à Hortus, notre projet qui s’appuie sur la donnée pour aider à végétaliser les villes face au changement climatique.",
   "responsabilites": [
+    "Concevoir une plateforme web pour les citoyens en quelques jours",
     "Problèmes visés : îlots de chaleur urbains, artificialisation des sols et pollution de l’air",
     "Solution pensée pour les associations, les urbanistes et les collectivités locales",
     "Stratégie de données de l’équipe : Géoportail, OpenStreetMap, Corine Land Cover, INSEE et data.gouv",
@@ -221,6 +254,17 @@ from jsonb_populate_record(null::public.experiences, $json${
     "HTML",
     "CSS",
     "JavaScript"
+  ],
+  "ce_que_j_ai_appris": [
+    "Récupérer et exploiter des données au service d’un projet à impact",
+    "Concevoir une interface claire, sobre et accessible",
+    "Avancer vite en équipe et présenter une solution à un jury"
+  ],
+  "publications": [
+    {
+      "title": "Le hackathon raconté par Epitech Nancy (janvier 2026)",
+      "url": "https://lnkd.in/p/enzSakYG"
+    }
   ]
 }$json$::jsonb) as new
 where e.id = new.id;
@@ -228,10 +272,11 @@ update public.experiences as e set
   apercu = new.apercu,
   responsabilites = new.responsabilites,
   ce_que_j_ai_appris = new.ce_que_j_ai_appris,
-  technologies = new.technologies
+  technologies = new.technologies,
+  publications = new.publications
 from jsonb_populate_record(null::public.experiences, $json${
   "id": "8b3d4c5e-3f6a-4b7c-9d8e-0f1a2b3c4d02",
-  "apercu": "Membre d’Elles Bougent, je m’engage pour la promotion des femmes dans les métiers de la Tech. Cet engagement part d’une conviction : il est plus facile de se projeter dans un métier quand on voit des femmes qui l’exercent ou qui s’y préparent.\n\nÉtudiante en informatique et tournée vers l’IA et la data, je veux contribuer à rendre ces parcours visibles et montrer aux jeunes filles qu’elles y ont toute leur place.",
+  "apercu": "Membre d’Elles Bougent, je m’engage pour la mixité dans les métiers scientifiques et technologiques. Ma conviction : la tech n’a pas de genre, et plus ses équipes seront diverses, plus les solutions qu’elles créent seront pertinentes et inclusives.\n\nÉtudiante en informatique tournée vers l’IA et la data, je veux rendre ces parcours visibles : il est plus facile de se projeter dans un métier quand on voit des femmes qui l’exercent ou qui s’y préparent. Si mon témoignage donne à une jeune fille l’envie de se dire « pourquoi pas moi ? », cet engagement aura tout son sens.",
   "responsabilites": [
     "Promouvoir la place des femmes dans les métiers de la Tech",
     "Faire connaître les filières et les métiers du numérique",
@@ -245,6 +290,12 @@ from jsonb_populate_record(null::public.experiences, $json${
     "Engagement associatif",
     "Communication",
     "Mixité dans la Tech"
+  ],
+  "publications": [
+    {
+      "title": "Vidéo pour la Journée internationale des droits des femmes (avril 2026)",
+      "url": "https://lnkd.in/p/etc9sRVG"
+    }
   ]
 }$json$::jsonb) as new
 where e.id = new.id;
@@ -253,14 +304,18 @@ update public.experiences as e set
   apercu = new.apercu,
   responsabilites = new.responsabilites,
   ce_que_j_ai_appris = new.ce_que_j_ai_appris,
-  technologies = new.technologies
+  technologies = new.technologies,
+  period = new.period,
+  company = new.company,
+  publications = new.publications
 from jsonb_populate_record(null::public.experiences, $json${
   "id": "8b3d4c5e-3f6a-4b7c-9d8e-0f1a2b3c4d03",
   "display_order": 5,
-  "apercu": "J’ai participé à des interviews autour des femmes dans la Tech, faites d’échanges et de témoignages. L’occasion de prendre la parole sur la place des femmes dans ces métiers, à partir de mon propre parcours d’étudiante en informatique.\n\nTémoigner demande d’être claire et sincère : il faut rendre un parcours compréhensible à des personnes qui ne connaissent pas forcément la Tech, et leur donner envie de s’y intéresser.",
+  "apercu": "À l’occasion de la Journée internationale des droits des femmes, j’ai participé à une vidéo avec d’autres étudiantes d’Epitech Nancy pour partager notre expérience dans la tech. Nos parcours et nos motivations sont différents, mais nous avons un point commun : la passion de créer, d’innover et de résoudre des problèmes.\n\nPrendre la parole comptait pour moi, car la tech n’a pas de genre : plus il y aura de diversité dans ce domaine, plus les solutions que nous créons seront pertinentes et inclusives. Et si ce témoignage donne à une jeune fille l’envie de se dire « pourquoi pas moi ? », il aura tout son sens.",
   "responsabilites": [
-    "Participation à des échanges sur la place des femmes dans la Tech",
-    "Témoignage à partir de mon parcours d’étudiante en informatique"
+    "Participation à une vidéo avec d’autres étudiantes d’Epitech Nancy",
+    "Témoignage sur mon parcours et mes motivations dans la tech",
+    "Message adressé aux jeunes filles qui hésitent à se lancer"
   ],
   "ce_que_j_ai_appris": [
     "Prendre la parole de façon claire et sincère",
@@ -270,6 +325,14 @@ from jsonb_populate_record(null::public.experiences, $json${
     "Prise de parole",
     "Témoignage",
     "Communication"
+  ],
+  "period": "Mars 2026",
+  "company": "Epitech Nancy · Elles Bougent",
+  "publications": [
+    {
+      "title": "Vidéo pour la Journée internationale des droits des femmes (avril 2026)",
+      "url": "https://lnkd.in/p/etc9sRVG"
+    }
   ]
 }$json$::jsonb) as new
 where e.id = new.id;

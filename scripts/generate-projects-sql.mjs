@@ -5,6 +5,9 @@ import fs from 'node:fs'
 const read = (path) => new URL(path, import.meta.url)
 const projects = JSON.parse(fs.readFileSync(read('../content/projects.json'), 'utf8'))
 
+// Fiches retirées du portfolio.
+const removed = ['d78e5488-5641-4343-b99a-69bc304308f3']
+
 const upsert = (project) => {
   const columns = Object.keys(project)
   const updates = columns.filter((c) => c !== 'id').map((c) => `  ${c} = excluded.${c}`)
@@ -40,6 +43,7 @@ alter table public.projects
   add column if not exists display_order integer;
 
 ${projects.map(upsert).join('\n')}
+${removed.map((id) => `delete from public.projects where id = '${id}';`).join('\n')}
 commit;
 `
 

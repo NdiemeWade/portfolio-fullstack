@@ -28,8 +28,8 @@ export default function ProjectExplorer({ projects }: { projects: Project[] }) {
             onClick={() => setSelected(filter)}
             className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
               selected === filter
-                ? 'border-ink bg-ink text-white'
-                : 'border-line bg-white text-muted hover:border-rose-bright'
+                ? 'border-ink bg-ink text-paper'
+                : 'border-line bg-surface text-muted hover:border-rose-bright'
             }`}
           >
             {filter}

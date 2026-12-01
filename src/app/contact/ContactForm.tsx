@@ -4,7 +4,7 @@ import { useState, type FormEvent } from 'react'
 import { SITE } from '@/lib/site'
 
 const fieldClass =
-  'w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink focus:border-rose-bright'
+  'w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm text-ink focus:border-rose-bright'
 const labelClass = 'mb-1 block text-sm font-semibold'
 
 export default function ContactForm() {

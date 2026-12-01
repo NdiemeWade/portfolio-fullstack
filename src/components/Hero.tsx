@@ -8,7 +8,7 @@ export default function Hero() {
     <div className="container-page grid grid-cols-1 items-center gap-12 py-14 sm:py-20 lg:grid-cols-12">
       <div className="fade-up space-y-6 lg:col-span-7">
         <div className="space-y-3">
-          <p className="inline-flex items-center gap-2.5 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white shadow-sm">
+          <p className="inline-flex items-center gap-2.5 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper shadow-sm">
             <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-400" />
             {SITE.availableFrom}
           </p>
@@ -16,7 +16,7 @@ export default function Hero() {
             {SITE.searchDetails.map((detail) => (
               <li
                 key={detail}
-                className="rounded-full border border-line bg-white px-3 py-1.5 text-xs font-semibold text-rose"
+                className="rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-rose"
               >
                 {detail}
               </li>
@@ -58,7 +58,7 @@ export default function Hero() {
       <div className="fade-up flex justify-center lg:col-span-5 lg:justify-end">
         <figure className="flex flex-col items-center">
           <div className="relative h-80 w-64 rounded-3xl bg-linear-to-b from-pink-300 via-purple-300 to-pink-100 p-2 shadow-xl sm:h-96 sm:w-72">
-            <div className="relative h-full w-full overflow-hidden rounded-2xl bg-white">
+            <div className="relative h-full w-full overflow-hidden rounded-2xl bg-surface">
               <Image
                 src="/profil.jpeg"
                 alt="Portrait de Ndiémé Wade"

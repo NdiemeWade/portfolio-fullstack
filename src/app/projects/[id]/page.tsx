@@ -76,7 +76,7 @@ export default async function ProjectDetailPage({
       <div className="container-page grid grid-cols-1 gap-12 pt-10 lg:grid-cols-3">
         <div className="min-w-0 space-y-8 lg:col-span-2">
           {project.image && (
-            <figure className="card overflow-hidden p-4">
+            <figure className="card overflow-hidden !bg-white p-4">
               <Image
                 src={project.image}
                 alt={project.imageAlt ?? `Aperçu du projet ${project.title}`}
@@ -86,7 +86,7 @@ export default async function ProjectDetailPage({
                 className="mx-auto h-auto max-h-[460px] w-auto max-w-full"
               />
               {project.imageAlt && (
-                <figcaption className="pt-3 text-center text-xs text-muted">
+                <figcaption className="pt-3 text-center text-xs text-[#5c404e]">
                   {project.imageAlt}
                 </figcaption>
               )}
@@ -118,7 +118,7 @@ export default async function ProjectDetailPage({
                         ·
                       </span>
                     )}
-                    <span className="rounded-xl border border-line bg-white px-3 py-2 text-sm">
+                    <span className="rounded-xl border border-line bg-surface px-3 py-2 text-sm">
                       {step}
                     </span>
                   </li>
