@@ -1113,12 +1113,16 @@ from jsonb_populate_record(null::public.experiences, $json${
       "url": "https://lnkd.in/p/exAc_Ziq"
     },
     {
-      "title": "Publication du 20 avril 2026 (1)",
+      "title": "Republication : une semaine à Cotonou, racontée par une directrice pédagogique d’Epitech (avril 2026)",
       "url": "https://lnkd.in/p/ejx2u3-v"
     },
     {
-      "title": "Publication du 20 avril 2026 (2)",
+      "title": "Republication : le retour d’Epitech International sur l’expédition (avril 2026)",
       "url": "https://lnkd.in/p/eDEGkuBR"
+    },
+    {
+      "title": "La vidéo de la Learning Expedition (YouTube)",
+      "url": "https://youtu.be/-2PUw8zTPGE"
     }
   ]
 }$json$::jsonb) as new
