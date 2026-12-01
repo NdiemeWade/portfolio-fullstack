@@ -1083,9 +1083,10 @@ from jsonb_populate_record(null::public.experiences, $json${
   "id": "c1913f8d-1ed9-4081-ac56-b2a84d184bb6",
   "display_order": 6,
   "location": "Cotonou, Bénin",
-  "apercu": "Lors de la Learning Expedition au Bénin avec Epitech Afrique, j’ai pris la parole aux côtés d’une autre étudiante pour partager notre vision de l’avenir de la tech dans le pays : une véritable opportunité de développement, d’innovation et d’emploi pour la jeunesse, avec des défis à relever en matière d’infrastructures et de connectivité.\n\nCette expérience a été bien plus qu’un voyage : elle m’a permis de découvrir une autre réalité de la tech, de casser certains préjugés et de rencontrer des personnes inspirantes. Originaire du Sénégal, pays de la teranga, j’y ai surtout retrouvé la place essentielle de l’humain : prendre le temps, écouter vraiment, créer des échanges sincères.",
+  "apercu": "Lors de la Learning Expedition au Bénin avec Epitech Afrique, j’ai pris la parole aux côtés d’une autre étudiante pour partager notre vision de l’avenir de la tech dans le pays : une véritable opportunité de développement, d’innovation et d’emploi pour la jeunesse, avec des défis à relever en matière d’infrastructures et de connectivité.\n\nJ’ai notamment visité l’ASIN (Agence des Systèmes d’Information et du Numérique) et l’Open Park de Sèmè City, deux lieux qui montrent concrètement la dynamique d’innovation du pays.\n\nCette expérience a été bien plus qu’un voyage : elle m’a permis de découvrir une autre réalité de la tech, de casser certains préjugés et de rencontrer des personnes inspirantes. Originaire du Sénégal, pays de la teranga, j’y ai surtout retrouvé la place essentielle de l’humain : prendre le temps, écouter vraiment, créer des échanges sincères.",
   "responsabilites": [
     "Prise de parole sur l’avenir de la tech au Bénin, aux côtés d’une autre étudiante",
+    "Visite de l’ASIN et de l’Open Park de Sèmè City",
     "Immersion au cœur des hubs technologiques",
     "Rencontres avec des professionnels et entrepreneurs du secteur tech",
     "Étude de cas sur la transformation numérique",
