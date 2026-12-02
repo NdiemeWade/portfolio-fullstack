@@ -64,3 +64,7 @@ Sans `CONTENT_SOURCE=local`, le site lit tout dans Supabase.
 - Ajouter des captures d'écran aux fiches projet ;
 - harmoniser le style des pages formation, certifications et expériences ;
 - limiter la fréquence d'envoi du formulaire de contact.
+
+## Déploiement
+
+Chaque envoi sur la branche `main` est publié automatiquement par Vercel.
